@@ -598,9 +598,9 @@ function imageAtelier(dt){
 }
 
 /* ---------- le flair de Nunavik ---------- */
-let trou=null,flairT=0,flairDit='';
+let arrivee=0,trou=null,flairT=0,flairDit='';
 const flaire=()=>(phase==='jeu'||phase==='fete')&&!R&&!trou&&!trouves.has(lieu.id)?Math.hypot(lieu.tresor[0]-chien.x,lieu.tresor[1]-chien.y):1e9;
-function flairer(dt){ const d=flaire();if(d>430||(flairT-=dt)>0)return;flairT=.35+d/430*1.2;note(300+(430-d),0,.05,.045,'triangle');note(360+(430-d),.08,.05,.045,'triangle');if(flairDit!==lieu.id){flairDit=lieu.id;dis('Nunavik flaire quelque chose par ici…',2800)} }
+function flairer(dt){ const d=flaire();if(d>430||temps-arrivee<7||(flairT-=dt)>0)return;flairT=.35+d/430*1.2;note(300+(430-d),0,.05,.045,'triangle');note(360+(430-d),.08,.05,.045,'triangle');if(flairDit!==lieu.id){flairDit=lieu.id;dis('Nunavik flaire quelque chose par ici…',2800)} }
 function monticule(){ const [x,y]=lieu.tresor;c.lineJoin='round';c.fillStyle='#C99A62';c.strokeStyle='#201B1A';c.lineWidth=5;c.beginPath();c.moveTo(x-38,y+6);c.quadraticCurveTo(x-26,y-24,x-4,y-20);c.quadraticCurveTo(x+24,y-26,x+38,y+6);c.quadraticCurveTo(x,y+16,x-38,y+6);c.fill();c.stroke();c.lineWidth=3.5;c.beginPath();c.moveTo(x-16,y-6);c.lineTo(x-8,y-10);c.moveTo(x+8,y-4);c.lineTo(x+17,y-8);c.stroke();
   const q=Math.max(0,Math.sin(temps*2.2));if(q>.1){etoile(c,x+22,y-30,17*q,'#201B1A');etoile(c,x+22,y-30,12*q,'#FFE46B')} }
 function dessineOs(x,y,k){ c.save();c.translate(x,y);c.scale(k,k);c.rotate(-.5);c.lineJoin='round';c.beginPath();for(const s of [1,-1]){c.moveTo(s*14,-6);c.arc(s*20,-9,9,0,TAU);c.moveTo(s*20,9);c.arc(s*20,9,9,0,TAU)}c.rect(-18,-7,36,14);c.strokeStyle='#201B1A';c.lineWidth=9;c.stroke();c.fillStyle='#FFD23E';c.fill();c.restore() }
@@ -730,7 +730,7 @@ function prepare(){                                                // remet l'é
 const AMIS={gaston:['Gaston rejoint l’équipe','Le chat menuisier répare tout ce qui est cassé.','La villa a besoin de nous. Va voir les volets avec Gaston !'],
   coco:['Coco rejoint l’équipe','Le perroquet électricien remet le courant partout.','Plus de courant à la paillote ! Va voir l’enseigne avec Coco.'],
   dalia:['Dalia rejoint l’équipe','La caniche décoratrice rend tout plus joli.','Ce voilier est bien triste. Va voir les fanions avec Dalia !']};
-function entre(){ audio();$('titre').hidden=true;$('haut').hidden=$('equipe').hidden=false;phase='jeu';cv.focus({preventScroll:true});tableau();
+function entre(){ audio();$('titre').hidden=true;$('haut').hidden=$('equipe').hidden=false;phase='jeu';arrivee=temps;cv.focus({preventScroll:true});tableau();
   if(pct>=100){placeFete();dis('La fête continue ! Touche la mer.',5000)}
   else if(lieu.ami&&!faits.size)annonce(dessine(lieu.ami,2.6),AMIS[lieu.ami][0],AMIS[lieu.ami][1],'Bienvenue !',()=>dis(AMIS[lieu.ami][2],5000));
   else if(lieu.id==='monaco'&&!pct)dis('Toute l’équipe est là pour préparer le grand bal !',6000);
