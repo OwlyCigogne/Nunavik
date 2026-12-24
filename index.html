@@ -132,6 +132,9 @@ button.clair{background:var(--papier)}
 #part{background:#3B2A3A99;z-index:9}#part section{width:min(100%,430px);background:var(--papier);border:3px solid var(--encre);border-radius:30px;padding:16px;display:grid;gap:11px;justify-items:stretch}#part h2{text-align:center}#parti{display:block;max-width:100%;max-height:50vh;margin:0 auto;border-radius:14px;border:3px solid var(--encre)}#partm{text-align:center;font-size:16px;line-height:1.3;min-height:1.3em}
 .glisse{display:grid;grid-template-columns:minmax(0,1fr);position:relative;width:100%;min-width:0}.glisse>.fl{all:unset;box-sizing:border-box;position:absolute;top:0;bottom:0;width:44px;z-index:2;display:grid;place-items:center;cursor:pointer}.glisse>.fl.g{left:-6px;background:linear-gradient(90deg,#fff 62%,#fff0);justify-content:start}.glisse>.fl.d{right:-6px;background:linear-gradient(270deg,#fff 62%,#fff0);justify-content:end}.glisse>.fl:focus-visible{outline:4px solid #2F6FD0;border-radius:12px}
 #mot,#gtitre,#cconseil{text-wrap:balance}
+@media (max-width:380px){#cote h2{font-size:31px}}
+#fin{display:grid;gap:12px;width:100%;max-width:420px;margin:0 auto}.grand{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}.grand b{display:block;font-size:23px;font-weight:600;line-height:1.1}.grand small{display:block;font-size:16px;font-weight:500;line-height:1.2}.grand svg{flex:none}#fin .grand{width:100%;min-height:68px;padding:8px 18px}#fin .rang{flex-wrap:nowrap}#fin .rang button{flex:1;font-size:17px;padding:8px 6px}
+#cote .rang .grand{flex:1 1 auto;max-width:300px;white-space:normal;padding:8px 14px}#cote .rang .grand b{font-size:20px}#cote .rang .grand small{font-size:15px}
 #opt{background:#3B2A3A99;z-index:9}#opt section{width:min(100%,430px);background:var(--papier);border:3px solid var(--encre);border-radius:30px;padding:18px 16px;display:grid;gap:14px}#opt h2{text-align:center}
 #optl{display:grid}#optl>*{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;font-size:18px;font-weight:500;line-height:1.2;border-top:2px solid #3B2A3A1F;padding:5px 2px}#optl>:first-child{border:0}#optl input[type=range]{width:46%;height:32px;accent-color:#3B2A3A;flex:none}
 #optl button{flex:none}#optl .inter{width:66px;height:38px;min-height:0;padding:0;border-radius:20px;background:#D8CDD6;box-shadow:none;position:relative;transition:background .15s}#optl .inter::before{content:'';position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--encre);box-sizing:border-box;transition:transform .15s}#optl .inter[aria-checked=true]{background:#7CCB6A}#optl .inter[aria-checked=true]::before{transform:translateX(28px)}
@@ -185,7 +188,7 @@ button.clair{background:var(--papier)}
 #fete{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px;pointer-events:none}
 #fete button{pointer-events:auto;white-space:nowrap;padding:10px 20px}#fete button:not(:only-child){font-size:clamp(16px,4.6vw,20px)}
 #postale{background:#8FD3EE;z-index:5}
-#postale section{display:flex;flex-direction:column;align-items:center;gap:26px;width:min(100%,420px,calc((100vh - 130px)*.86))}
+#postale section{display:flex;flex-direction:column;align-items:center;gap:26px;width:min(100%,420px,calc((100vh - 210px)*.86))}
 #vue{width:100%;background:#fff;border:3px solid var(--encre);border-radius:14px;padding:13px;transform:rotate(-3deg);box-shadow:0 9px 0 #3B2A3A40;animation:pose .5s ease-out}
 @keyframes pose{from{transform:rotate(5deg) scale(1.15);opacity:.2}}
 #vue canvas{display:block;width:100%;height:auto;border-radius:7px}
@@ -196,6 +199,7 @@ button.clair{background:var(--papier)}
 #ami section{width:min(100%,340px);background:var(--papier);border:3px solid var(--encre);border-radius:30px;padding:24px;display:grid;justify-items:center;gap:11px;text-align:center}
 #ami h2{font-size:24px;line-height:1.2}#amiv{height:min(210px,34vh);width:auto}
 @media (max-height:520px){#postale .rang{flex-wrap:nowrap}#postale .rang button{white-space:nowrap}#postale section{gap:12px;width:calc((100vh - 130px)*.8)}}
+@media (max-height:520px) and (orientation:landscape){#postale section{flex-direction:row;gap:34px;width:min(100%,760px)}#vue{width:calc((100vh - 100px)*1.02);flex:none}#fin{flex:1;max-width:340px}}
 #cahier{background:#FFD1E2;z-index:5;place-items:start center}#cahier section{width:min(100%,640px);display:grid;gap:12px;justify-items:center}
 #cahier h2{font:400 clamp(28px,8vw,40px)/1.15 'Leckerli One',cursive;text-align:center;margin-top:8px}#cahier h3{font:500 19px/1.2 Fredoka,system-ui,sans-serif;margin:4px 0 0;justify-self:start}
 #modeles,#libres{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px;width:100%}
@@ -218,10 +222,10 @@ button.clair{background:var(--papier)}
 #cote .rang{flex-wrap:nowrap}#cote .rang button{font-size:clamp(15px,4.4vw,18px);padding:10px clamp(12px,4vw,22px);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<div id="fete" hidden><button id="suite" type="button">Voir la suite</button><button id="rester" class="clair" type="button" hidden>Rester à la maison</button></div>
+<div id="fete" hidden><button id="suite" type="button">Suivant</button><button id="rester" class="clair" type="button" hidden>Rester à la maison</button></div>
 <div id="postale" class="voile" hidden><section role="dialog" aria-modal="true" aria-labelledby="bisous">
   <div id="vue"><canvas id="photo" aria-label="Le port en couleurs, avec toute l’équipe"></canvas><div><h2 id="bisous">Bisous du port</h2><canvas id="timbre" aria-hidden="true"></canvas></div></div>
-  <div class="rang"><button id="partcarte" type="button">Partager</button><button id="garder" class="clair" type="button">Garder la carte</button><button id="encore" class="clair" type="button">Rejouer le port</button></div>
+  <div id="fin"><button id="encore" class="grand" type="button"></button><div class="rang"><button id="partcarte" class="clair" type="button">Partager</button><button id="garder" class="clair" type="button">Voir la carte</button></div></div>
 </section></div>
 <div id="ami" class="voile" hidden><section role="dialog" aria-modal="true" aria-labelledby="amit"><canvas id="amiv" aria-hidden="true"></canvas><h2 id="amit">Gaston rejoint l’équipe</h2><p id="amip">Le chat menuisier répare tout ce qui est cassé.</p><button id="amib" type="button">Bienvenue !</button></section></div>
 <div id="gpan" class="panneau" hidden>
@@ -243,7 +247,7 @@ button.clair{background:var(--papier)}
 <div id="cote" class="voile" hidden><section role="dialog" aria-modal="true" aria-labelledby="cotet">
   <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H84C78 14 90 24 82 40S90 62 84 76S80 92 74 100H0Z" fill="#F6E3BB"/><path d="M0 0H13C22 22 8 40 11 60S20 84 13 100H0Z" fill="#A9D39A"/><path id="route" d="" fill="none" stroke="#3B2A3A" stroke-width="4" stroke-dasharray=".1 11" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
   <h2 id="cotet">La Riviera</h2><ol id="lieux"></ol>
-  <button id="coteaccueil" class="clair" type="button">Accueil</button><div class="rang"><button id="suivant" type="button" hidden>Aller à la villa</button><button id="retour" class="clair" type="button">Retour à la fête</button></div>
+  <button id="coteaccueil" class="clair" type="button">Accueil</button><div class="rang"><button id="suivant" class="grand" type="button" hidden></button><button id="retour" class="clair" type="button">Retour à la fête</button></div>
 </section></div>
 
 <script src="art.js"></script>
@@ -441,7 +445,7 @@ const TOUS=[
   {n:'rachel',nom:'Rachel',type:'frotte',art:'rachel',vue:[60,-8,380,390],verbe:'Frotter',ici:'la prochaine chose à faire briller'},
   {n:'perle',nom:'Perle',type:'lampe',art:'perleA',vue:[118,44,186,186],verbe:'Allumer',ici:'le prochain lampadaire'},
   {n:'basile',nom:'Basile',type:'buisson',art:'basile',vue:[130,36,180,196],verbe:'Tailler',ici:'le prochain buisson'},
-  {n:'gaston',nom:'Gaston',type:'repare',art:'gaston',vue:[40,-6,210,186],verbe:'Réparer',ici:'la prochaine chose à réparer'},
+  {n:'gaston',nom:'Gaston',type:'repare',art:'gaston',vue:[38,-22,218,202],verbe:'Réparer',ici:'la prochaine chose à réparer'},
   {n:'coco',nom:'Coco',type:'elec',art:'coco',vue:[44,-6,172,170],verbe:'Brancher',ici:'la prochaine panne de courant'},
   {n:'dalia',nom:'Dalia',type:'deco',art:'dalia',vue:[24,-34,212,206],verbe:'Décorer',ici:'le prochain coin à décorer'}];
 let guide=null;                                                    // {type,t} : la flèche suit un ami précis
@@ -763,7 +767,7 @@ const RAMI={
        {t:'donne',veut:{salade:1},dit:'Une salade du jardin, toute simple. C’est ce que je préfère.',merci:'Croquante. Bien assaisonnée. Je suis ému, mais je mâche.'},
        {t:'donne',veut:{tournesol:3},dit:'On ne m’a jamais offert de bouquet. À cause des piquants, sûrement.',merci:'Pour moi ? Des tournesols… Bon. Là, je suis vraiment ému.'}],
     calin:'Un câlin ? Avec mes piquants ? … D’accord. Doucement. Voilà. Tu vois, ça ne pique pas tant que ça.',apres:['Les fraises poussent mieux quand on leur parle.','Je ne boude pas, je réfléchis.','Reviens quand tu veux. Même sans raison.']},
-  gaston:{nom:'Gaston',titre:'le chat',art:'gaston',vue:[40,-6,210,186],voix:1,attend:[790,1268],chez:[890,862],piece:'gaston',
+  gaston:{nom:'Gaston',titre:'le chat',art:'gaston',vue:[38,-22,218,202],voix:1,attend:[790,1268],chez:[890,862],piece:'gaston',
     bonjour:'Gaston, menuisier. Je répare les maisons des autres depuis des années. La mienne ? Euh… bonne question.',
     q:[{t:'chambre',veut:{bois:4},dit:'Il me faut du bois, du solide. On va se faire une belle pièce.',merci:'Les murs sont droits. J’ai vérifié trois fois.'},
        {t:'meuble',id:'etabli',veut:{bois:3},dit:'Un menuisier sans établi, c’est comme un chat sans moustaches.',merci:'Ah ! Chaque outil à sa place. Je respire.'},
@@ -987,14 +991,17 @@ glissant($('gtabs'),1);for(const i of ['filtres','planche','rayon','sacl','gcoul
 
 /* ---------- le menu ---------- */
 const cartePrecedente=()=>lieu&&lieu.id!=='maison'?lieu.id:LIEU[lis('nunavik-dernier','port')]?lis('nunavik-dernier','port'):'port';
-function accueil(){ $('gpan').hidden=$('atelier').hidden=$('menu').hidden=$('cote').hidden=$('cahier').hidden=$('postale').hidden=$('haut').hidden=$('equipe').hidden=$('fete').hidden=true;document.body.classList.remove('fete','atelier','choix');fermePhoto();$('choix').hidden=true;choix=null;V=null;G=null;phase='titre';t0=.9;$('mot').classList.add('non');$('titre').hidden=false;$('jouer').textContent=lis(LIEU[cartePrecedente()].cle,[]).length?'Reprendre':'Jouer';$('jouer').focus() }
+/* un lieu terminé ne se rejoue pas : on passe au suivant */
+const ouJouer=()=>{const id=lieu&&lieu.id!=='maison'?lieu.id:cartePrecedente();return lis(LIEU[id].cle,[]).length>=LIEU[id].objets.length&&prochainLieu()||id};
+const motJouer=()=>{const id=ouJouer();$('jouer').textContent=cartes.size||lis(LIEU[id].cle,[]).length?'Continuer':'Jouer'};
+function accueil(){ $('gpan').hidden=$('atelier').hidden=$('menu').hidden=$('cote').hidden=$('cahier').hidden=$('postale').hidden=$('haut').hidden=$('equipe').hidden=$('fete').hidden=true;document.body.classList.remove('fete','atelier','choix');fermePhoto();$('choix').hidden=true;choix=null;V=null;G=null;phase='titre';t0=.9;$('mot').classList.add('non');$('titre').hidden=false;motJouer();$('jouer').focus() }
 $('etat').onclick=()=>{ if(phase!=='jeu'&&phase!=='fete'||R||trou)return;audio();doigt.on=false;$('menut').textContent=lieu.nom;$('mmaison2').hidden=lieu.id==='maison';$('zero').textContent='Recommencer '+(lieu.id==='maison'?'la maison':'ce lieu');$('menu').hidden=false;$('mreprend').focus() };
 $('mreprend').onclick=()=>{$('menu').hidden=true;cv.focus({preventScroll:true})};
 $('mcarte').onclick=()=>{$('menu').hidden=true;cote()};$('maccueil').onclick=$('coteaccueil').onclick=()=>accueil();
 $('mmaison').onclick=$('mmaison2').onclick=()=>{$('menu').hidden=true;va('maison')};
 $('mgomme').onclick=$('mgomme2').onclick=()=>{$('menu').hidden=true;cahier()};
 let lien=location.hash.slice(1);
-$('jouer').onclick=()=>{ if(phase==='titre'){const l=lien;lien='';if(l==='maison')return va('maison');if(l==='gommettes')return cahier();const id=lieu&&lieu.id!=='maison'?lieu.id:cartePrecedente();va(id)} };
+$('jouer').onclick=()=>{ if(phase==='titre'){const l=lien;lien='';if(l==='maison')return va('maison');if(l==='gommettes')return cahier();va(ouJouer())} };
 $('rester').onclick=()=>{prepare();$('equipe').hidden=false;phase='jeu';tableau();dis('La maison est pleine. Que c’est bon d’être chez soi !',5000)};
 
 /* ---------- les gommettes ---------- */
@@ -1294,14 +1301,18 @@ $('amib').onclick=()=>{audio();$('ami').hidden=true;carillon();cv.focus({prevent
 $('zero').onclick=()=>{$('menu').hidden=true;recommence();entre()};
 /* cartes postales */
 let vueCarte='port';
-async function postale(id){ try{await apporte(id)}catch(e){return perdu()}
-  const l=LIEU[id],garde0=DECOR;DECOR=litDecor(id);DECOR.o.forEach(cle);vueCarte=id;$('bisous').textContent='Bisous '+l.du;$('encore').textContent='Rejouer '+l.le;$('photo').setAttribute('aria-label',l.nom+' en couleurs, avec toute l’équipe');
+/* le prochain lieu à réparer, et le gros bouton qui y mène */
+const prochainLieu=()=>{const l=COTE.find((l,i)=>ouvert(i)&&!cartes.has(l[3]));return l&&l[3]};
+const gros=(b,t,p)=>{b.innerHTML='<span><b></b><small></small></span><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#3B2A3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h17M14 5l8 8-8 8"/></svg>';b.querySelector('b').textContent=t;b.querySelector('small').textContent=p};
+function boutonFin(id,finie){ const s=prochainLieu(),b=$('encore');if(!finie){gros(b,'Y retourner',LIEU[id].nom);b.onclick=()=>va(id)}else if(s){gros(b,'Suivant',LIEU[s].nom);b.onclick=()=>va(s)}else{gros(b,'Suivant','Toute la Riviera');b.onclick=()=>cote()} }
+async function postale(id,finie){ try{await apporte(id)}catch(e){return perdu()}
+  const l=LIEU[id],garde0=DECOR;DECOR=litDecor(id);DECOR.o.forEach(cle);vueCarte=id;$('bisous').textContent='Bisous '+l.du;boutonFin(id,finie);$('garder').hidden=!!finie&&!prochainLieu();$('photo').setAttribute('aria-label',l.nom+' en couleurs, avec toute l’équipe');
   const q=$('photo'),[X,Y,L,Ht]=l.photo.vue,k=1.5;q.width=L*k;q.height=Ht*k;const g=q.getContext('2d');g.drawImage(dessine(l.carte,Ht*k,null,l.photo.vue),0,0,q.width,q.height);
   const [VX,VY,VL,VH]=l.photo.vue,S=[...DECOR.o.filter(o=>o.x>VX&&o.x<VX+VL&&o.y>VY+60&&o.y<VY+VH).map(o=>[o.n,o.x,o.y,ART[o.n].h*o.k,o.f,o.plat]),...l.photo.sprites].sort((a,b)=>(b[5]?1:0)-(a[5]?1:0)||(a[5]||b[5]?0:a[2]-b[2]));
   for(const [n,x,y,h,f] of S){const a=ART[n],w=h*a.vb[2]/a.vb[3],im=dessine(n,k*h/a.h);g.save();g.translate((x-X)*k,(y-Y)*k);if(f)g.scale(-1,1);g.drawImage(im,-w/2*k,-h*k,w*k,h*k);g.restore()}
   DECOR=garde0;
   const t=$('timbre'),v=dessine('dogS',190,null,[190,70,540,590]);t.width=v.width;t.height=v.height;t.getContext('2d').drawImage(v,0,0);
-  $('cote').hidden=true;$('postale').hidden=false;$('garder').focus();carillon() }
+  $('cote').hidden=true;$('postale').hidden=false;$('encore').focus({preventScroll:true});carillon() }
 /* la côte, du port à Monaco */
 const COTE=[['Le port',30,81,'port'],['La villa',66,71,'villa'],['La paillote de Cannes',28,61,'cannes'],['Le voilier d’Antibes',69,51,'antibes'],['Le cinéma du Festival',28,41,'cinema'],['Le jardin exotique',69,31,'jardin'],['La salle de bal de Monaco',30,20,'monaco']];
 $('route').setAttribute('d','M'+COTE.map(l=>l[1]+' '+l[2]).join('L'));
@@ -1311,16 +1322,15 @@ function cote(){
   $('lieux').innerHTML=COTE.map(([n,x,y,id],i)=>{const f=cartes.has(id),o=ouvert(i),av=i===0||cartes.has(COTE[i-1][3]);
     return `<li class="${x<50?'d':'g'}${o&&!f?' neuf':''}" style="left:${x}%;top:${y}%">${o?`<button type="button" data-l="${id}" aria-label="${f?'Revoir la carte postale : ':'Aller ici : '}${n}">${f?'<svg width="34" height="34" viewBox="-17 -17 34 34" aria-hidden="true"><path d="M0-15L4-4 15 0 4 4 0 15-4 4-15 0-4-4Z" fill="#fff" stroke="#3B2A3A" stroke-width="2.5" stroke-linejoin="round"/></svg>':''}</button>`:'<i></i>'}<span>${n}<small>${f?'Éclatant':o?'À réparer':av?'Bientôt':''}</small></span></li>`}).join('');
   for(const b of $('lieux').querySelectorAll('button'))b.onclick=()=>cartes.has(b.dataset.l)?postale(b.dataset.l):va(b.dataset.l);
-  const s=COTE.find((l,i)=>ouvert(i)&&!cartes.has(l[3]));$('suivant').hidden=!s;if(s){$('suivant').textContent='Aller '+LIEU[s[3]].a;$('suivant').onclick=()=>va(s[3])}
+  const s=COTE.find((l,i)=>ouvert(i)&&!cartes.has(l[3]));$('suivant').hidden=!s;if(s){gros($('suivant'),'Suivant',LIEU[s[3]].nom);$('suivant').onclick=()=>va(s[3])}
   $('postale').hidden=true;$('cote').hidden=false;$('cote').scrollTop=9999;note(523,0,.2,.1,'triangle');note(784,.1,.3,.1,'triangle');
 }
 const perdu=()=>{dis('Il faut Internet pour ouvrir ce lieu. Réessaie dans un instant.',4500);$('mot').style.zIndex=9};
 let enRoute=false;
 async function va(id,neuf){ if(enRoute)return;enRoute=true;audio();try{await apporte(id)}catch(e){enRoute=false;return perdu()}enRoute=false;
   phase='attente';if(!lieu||lieu.id!==id)charge(id);if(neuf)recommence();else prepare();entre() }
-$('suite').onclick=()=>postale(lieu.id);
+$('suite').onclick=()=>postale(lieu.id,true);
 $('garder').onclick=()=>cote();$('retour').onclick=()=>{$('cote').hidden=true};
-$('encore').onclick=()=>va(vueCarte,true);
 $('son').onclick=()=>{son=!son;audio();if(sortie)sortie.gain.value=son?.5:0;$('son').innerHTML=HP(son);$('son').setAttribute('aria-pressed',son);$('son').setAttribute('aria-label',son?'Couper le son':'Remettre le son')};
 $('son').innerHTML=HP(true);
 addEventListener('resize',taille);
@@ -1332,7 +1342,7 @@ setTimeout(async()=>{
    for(const [n,h] of [['rachelA',610],['basile',158],['dogH',372],['perleA',150],['perleB',150]])GRAND[n]=dessine(n,Math.min(6,h*k/ART[n].h))}
   echS=Math.min(3,cam.z0*cam.T*1.05);
   const vu=location.hash.slice(1),dernier=lis('nunavik-lieu','port');let ou=LIEU[vu]?vu:LIEU[dernier]?dernier:'port';try{await apporte(ou)}catch(e){ou='port'}charge(ou);
-  $('jouer').textContent=pct&&lieu.id!=='maison'?'Reprendre':'Jouer';$('jouer').disabled=false;
+  motJouer();$('jouer').disabled=false;
   self.__jeu={get photo(){return photo},get amis(){return amis},get V(){return V},vis,get M(){return M},proche,get Q(){return Q},get geste(){return geste},butDe,gagne,fais2,get enCalin(){return enCalin},ouverte,get envie(){return envie},set envieT(v){envieT=v},get coeurs(){return coeurs},gomme,get G(){return G},get cartes(){return cartes},get DECOR(){return DECOR},get tenue(){return tenue},get trouves(){return trouves},creuse,ouvreAtelier,fermeAtelier,get CAT(){return CAT},set essai(v){essai=v},get choix(){return choix},get EQUIPE(){return EQUIPE},get OBJETS(){return OBJETS},get faits(){return faits},get lieu(){return lieu},chien,agis,reussi,va,cote,get phase(){return phase},get pct(){return pct},get R(){return R},monde,cam,bulle};
   requestAnimationFrame(tour);
 },30);
