@@ -418,7 +418,7 @@ function dessineAffiche(dt){
   ag.strokeStyle='#FFF6C8';ag.lineWidth=9*k;ag.beginPath();ag.arc(cx,cy,ray,0,TAU);ag.stroke();
   const pers=(n,x,y,h0,o={})=>{const a=ART[n],H0=h0*k,W0=H0*a.vb[2]/a.vb[3];if(o.sol!==0){ag.fillStyle='rgba(60,40,70,.22)';ag.beginPath();ag.ellipse(gx+x*k,gy+y*k-6*k,W0*(o.sol||.38),W0*.09,0,0,TAU);ag.fill()}ag.save();ag.translate(gx+x*k,gy+y*k);if(o.flip)ag.scale(-1,1);if(o.rot)ag.rotate(o.rot);ag.drawImage(GRAND[n],-W0/2,-H0,W0,H0);ag.restore()};
   const b=calme.matches?0:1,q=t0;
-  pers('rachel',92,-46,610,{rot:Math.sin(q*1.2)*.008*b,sol:.26});
+  pers('rachelA',92,-46,610,{rot:Math.sin(q*1.2)*.008*b,sol:.26});
   pers('basile',210,16,158,{flip:true});
   pers('dogH',-90,30+Math.sin(q*2.4)*-2*b,372);
   pers(b&&(q*4|0)%2?'perleA':'perleB',-196,-420+Math.sin(q*2)*10*b,150,{sol:0});
@@ -487,7 +487,7 @@ setTimeout(()=>{
   taille();const petit=Math.min(screen.width,screen.height)<500;EM=petit?1.3:1.4;
   {const s=Math.min(1.7,Math.max(cam.w/1200,cam.h/1400)*cam.T);fondC=dessine('affiche',s);fondG=terne(fondC);
    const l=cam.w/cam.h>1.2,k=(l?cam.h*.9/700:Math.min(Math.max(cam.w/1200,cam.h/1400)*1.02,cam.w/640))*cam.T;
-   for(const [n,h] of [['rachel',610],['basile',158],['dogH',372],['perleA',150],['perleB',150]])GRAND[n]=dessine(n,Math.min(6,h*k/ART[n].h))}
+   for(const [n,h] of [['rachelA',610],['basile',158],['dogH',372],['perleA',150],['perleB',150]])GRAND[n]=dessine(n,Math.min(6,h*k/ART[n].h))}
   echS=Math.min(3,cam.z0*cam.T*1.05);
   const vu=location.hash.slice(1),dernier=lis('nunavik-lieu','port');charge(LIEU[vu]?vu:LIEU[dernier]?dernier:'port');
   $('jouer').textContent=pct?'Reprendre':'Jouer';$('jouer').disabled=false;$('zero').hidden=!pct;
