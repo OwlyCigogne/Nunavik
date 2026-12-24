@@ -132,7 +132,7 @@ const G1=['#4A2A1E','#6B3F2A','#2E1811','#B97A4E','#8E5836','#E0567F','#B23A60']
 const LIEU={
   port:{nom:'Le port',le:'le port',a:'au port',du:'du port',carte:'map',cle:'nunavik-port-1',equipe:['nuna','rachel','perle','basile'],
     points:{dechet:2,lampe:6,buisson:6,frotte:12},depart:[720,1010],fete:[720,1165],mer:1305,horsMer:(x,y)=>x>630&&x<825&&y<1730,tir:1420,bouts:900,centre:[720,760],
-    objets:[...deja('dechet',[[560,480],[900,450],[1290,460],[130,490],[560,1010],[890,985],[1230,985],[110,1010],[720,1130],[700,1430],[755,1640]]),
+    objets:[...deja('dechet',[[560,480],[900,450],[1290,460],[130,490],[480,1000],[890,985],[1230,985],[270,965],[720,1130],[700,1430],[755,1640]]),
       ...deja('lampe',[[215,1205],[545,1205],[925,1205],[1290,1205]]),...deja('buisson',[[175,720],[390,850],[1190,680]]),
       {id:'banc',type:'frotte',art:'banc',x:345,y:1090,nom:'le banc',om:92},{id:'fontaine',type:'frotte',art:'fontaine',x:720,y:850,nom:'la fontaine',om:140},
       {id:'yacht',type:'frotte',art:'yacht',x:1095,y:1650,nom:'le yacht',px:800,py:1560,bx:-150,bh:195,flotte:true}],
@@ -142,7 +142,7 @@ const LIEU={
     photo:{vue:[395,585,650,560],sprites:[['palmier',980,900,330],['fontaine',720,880,250],['lamp1',450,1110,240],['lamp1',985,1110,240],['rachel',800,1090,285],['perleA',575,850,105],['basile',915,1120,92,1],['dogH',670,1125,190]]}},
   villa:{nom:'La villa',le:'la villa',a:'à la villa',du:'de la villa',carte:'villa',cle:'nunavik-villa-1',equipe:['nuna','rachel','perle','basile','gaston'],ami:'gaston',
     points:{dechet:2,lampe:6,buisson:6,repare:8,frotte:11},depart:[750,1180],fete:[750,1425],mer:1590,horsMer:()=>false,tir:1700,bouts:1130,centre:[750,1200],
-    objets:[...deja('dechet',[[240,470],[600,540],[900,500],[1290,590],[750,790],[745,1050],[70,1320],[620,1400],[1420,1330]]),
+    objets:[...deja('dechet',[[240,470],[600,540],[900,500],[1290,590],[750,790],[745,1050],[170,1330],[620,1400],[1265,1340]]),
       ...deja('lampe',[[215,1440],[950,1345],[1330,1440]]),...deja('buisson',[[130,800],[600,815],[1400,890]]),
       {id:'volet',type:'repare',art:'volet',x:1060,y:396,px:1060,py:480,nom:'les volets',om:0},{id:'table',type:'repare',art:'table',x:420,y:610,nom:'la terrasse',om:95},{id:'balancelle',type:'repare',art:'balancelle',x:1120,y:890,nom:'la balancelle',om:120},
       {id:'piscine',type:'frotte',art:'piscine',x:372,y:1212,px:372,py:1060,nom:'la piscine',om:0,reach:345,plat:true,bh:210},{id:'voiture',type:'frotte',art:'voiture',x:1190,y:1215,nom:'la décapotable',om:225,reach:285}],
@@ -152,7 +152,7 @@ const LIEU={
     photo:{vue:[425,150,650,560],sprites:[['volet1',1060,396,196],['palmier',470,560,300],['rachel',800,672,285],['gaston',925,690,135],['perleA',560,470,105],['basile',545,690,92],['dogH',670,696,190]]}},
   cannes:{nom:'La paillote',le:'la paillote',a:'à la paillote',du:'de la paillote',carte:'cannes',cle:'nunavik-cannes-1',equipe:['nuna','rachel','perle','gaston','coco'],ami:'coco',
     points:{dechet:2,lampe:6,repare:10,elec:10,frotte:12},depart:[750,1010],fete:[750,1400],mer:1520,horsMer:()=>false,tir:1650,bouts:1090,centre:[750,1150],
-    objets:[...deja('dechet',[[230,470],[420,620],[1190,480],[1400,960],[560,1130],[930,960],[90,1230],[700,1300],[1190,1130]]),...deja('lampe',[[215,1420],[890,1120],[1370,1400]]),
+    objets:[...deja('dechet',[[230,470],[420,620],[1190,480],[1290,930],[560,1130],[930,960],[90,1230],[700,1300],[1190,1130]]),...deja('lampe',[[215,1420],[890,1120],[1370,1400]]),
       {id:'transat',type:'repare',art:'transat',x:330,y:900,nom:'le parasol',om:120},{id:'cabine',type:'repare',art:'cabine',x:1290,y:760,nom:'la cabine',om:90},
       {id:'enseigne',type:'elec',art:'enseigne',x:750,y:452,px:750,py:730,nom:'l’enseigne',om:0},{id:'juke',type:'elec',art:'juke',x:1110,y:720,nom:'le juke-box',om:66},
       {id:'planches',type:'frotte',art:'planches',x:190,y:690,nom:'les planches de surf',om:86},{id:'pedalo',type:'frotte',art:'pedalo',x:1090,y:1600,nom:'le pédalo',px:1090,py:1440,reach:240,flotte:true}],
@@ -162,7 +162,7 @@ const LIEU={
     photo:{vue:[425,300,650,560],sprites:[['enseigne1',750,452,150],['palmier',470,700,300],['juke1',985,745,196],['rachel',815,822,285],['coco',935,846,142],['gaston',560,838,135],['perleA',620,650,100],['dogH',690,848,190]]}},
   antibes:{nom:'Le voilier',le:'le voilier',a:'au voilier',du:'du voilier',carte:'antibes',cle:'nunavik-antibes-1',equipe:['nuna','rachel','perle','gaston','dalia'],ami:'dalia',
     points:{dechet:2,lampe:6,repare:10,deco:10,frotte:12},depart:[750,1130],fete:[750,1130],mer:290,horsMer:(x,y)=>pont(x,y,-60),tir:1780,bouts:900,centre:[750,1060],guirlande:[[270,870],[750,800],[1230,870]],
-    objets:[...deja('dechet',[[660,690],[880,640],[590,1070],[910,900],[1140,1200],[330,1080],[990,1330],[570,1400],[1090,1500]]),...deja('lampe',[[330,1570],[1170,1570],[750,500]]),
+    objets:[...deja('dechet',[[545,660],[1130,900],[590,1070],[910,900],[1140,1200],[330,1080],[990,1330],[570,1400],[1090,1500]]),...deja('lampe',[[330,1570],[1170,1570],[750,500]]),
       {id:'voile',type:'repare',art:'voile',x:750,y:840,nom:'la voile',om:70},{id:'canot',type:'repare',art:'canot',x:1040,y:1070,nom:'le canot',om:115},
       {id:'fanions',type:'deco',art:'fanions',x:520,y:930,nom:'les fanions',om:0},{id:'salon',type:'deco',art:'salon',x:440,y:1290,nom:'le salon',om:130},
       {id:'barre',type:'frotte',art:'barre',x:750,y:1510,nom:'la barre',om:60},{id:'longuevue',type:'frotte',art:'longuevue',x:1010,y:790,nom:'la longue-vue',om:56}],
@@ -172,7 +172,7 @@ const LIEU={
     photo:{vue:[425,560,650,560],sprites:[['voile1',750,900,430],['salon1',520,985,150],['canot1',985,960,130],['rachel',830,1080,285],['dalia',950,1096,145],['gaston',560,1092,135],['perleA',540,760,100],['dogH',690,1104,190]]}},
   cinema:{nom:'Le cinéma',le:'le cinéma',a:'au cinéma',du:'du Festival',carte:'cinema',cle:'nunavik-cinema-1',equipe:['nuna','rachel','gaston','coco','dalia'],
     points:{dechet:2,repare:10,elec:10,deco:10,frotte:10},depart:[750,1330],fete:[750,1420],mer:1590,horsMer:()=>false,tir:1700,bouts:1190,centre:[750,1150],guirlande:[[60,1150],[400,1090],[1100,1090],[1440,1150]],
-    objets:[...deja('dechet',[[110,600],[560,640],[950,610],[1380,620],[600,900],[920,1010],[120,960],[560,1230],[980,1420],[1400,1200]]),
+    objets:[...deja('dechet',[[200,590],[560,640],[950,610],[1290,600],[600,900],[920,1010],[120,960],[560,1230],[980,1420],[1290,1180]]),
       {id:'tapis',type:'deco',art:'tapis',x:750,y:1250,px:750,py:680,cy:860,bh:720,nom:'le tapis rouge',om:0,plat:true},{id:'bouquet',type:'deco',art:'bouquet',x:390,y:1330,nom:'le bouquet',om:52},
       {id:'fauteuils',type:'repare',art:'fauteuils',x:390,y:980,nom:'les fauteuils',om:130},{id:'camera',type:'repare',art:'camera',x:1120,y:960,nom:'la caméra',om:62},
       {id:'ecran',type:'elec',art:'ecran',x:750,y:426,px:750,py:590,nom:'l’écran géant',om:0,reach:150},{id:'projo',type:'elec',art:'projo',x:1130,y:1310,nom:'le projecteur',om:62},
@@ -183,7 +183,7 @@ const LIEU={
     photo:{vue:[425,60,650,560],sprites:[['ecran1',750,420,352],['tapis1',750,1250,790],['etoilor',1000,520,170],['bouquet1',490,510,150],['rachel',830,585,275],['coco',945,600,135],['gaston',545,592,128],['dalia',995,606,130],['dogH',690,606,185]]}},
   jardin:{nom:'Le jardin',le:'le jardin',a:'au jardin',du:'du jardin',carte:'jardin',cle:'nunavik-jardin-1',equipe:['nuna','rachel','perle','basile','gaston'],buisson:'cact',
     points:{dechet:2,lampe:6,buisson:6,repare:9,frotte:11},depart:[750,1250],fete:[750,1420],mer:1590,horsMer:()=>false,tir:1700,bouts:1200,centre:[750,1150],guirlande:[[60,1180],[400,1130],[1000,1130],[1440,1180]],
-    objets:[...deja('dechet',[[110,480],[430,480],[830,480],[1420,700],[760,720],[900,1160],[700,1240],[60,1220],[1200,1130]]),...deja('lampe',[[400,1450],[1000,1440],[1180,900]]),...deja('buisson',[[110,900],[770,850],[1420,830],[960,1000]]),
+    objets:[...deja('dechet',[[200,470],[720,560],[830,480],[1330,690],[640,870],[900,1160],[700,1240],[60,1220],[1200,1130]]),...deja('lampe',[[400,1450],[1000,1440],[1180,900]]),...deja('buisson',[[110,900],[770,850],[1420,830],[960,1000]]),
       {id:'pergola',type:'repare',art:'pergola',x:510,y:720,nom:'la pergola',om:0},{id:'serre',type:'repare',art:'serre',x:980,y:740,nom:'la serre',om:150},
       {id:'bassin',type:'frotte',art:'bassin',x:340,y:1240,px:340,py:1090,nom:'le bassin',om:0,reach:365,plat:true,bh:210},{id:'tortue',type:'frotte',art:'tortue',x:1090,y:1300,nom:'la tortue de pierre',om:120}],
     palmiers:[[1460,1300],[45,760]],obstacles:[[340,1090,262,114],[1090,1288,124,22],[980,722,148,28],[364,708,20,10],[656,708,20,10],[510,704,70,14],[750,1000,70,22]],
@@ -204,6 +204,7 @@ const LIEU={
 /* le pont du voilier : pointu devant, large derrière */
 const pont=(x,y,m)=>y>330-m*2&&y<1634-m&&Math.abs(x-750)<(y>=1100?470:470*Math.max(0,Math.sin(Math.PI/2*(y-330)/770))**.75)-m;
 let lieu,OBJETS=[],PALMIERS=[],OBSTACLES=[],POINTS={};
+let fondu={};
 const DEUX=['repare','elec','deco'];                              // objets à deux états : abîmé, puis réparé
 const TYPE={lampe:{s:'lamp',om:26,ob:[20,12,4]},buisson:{s:'bush',om:46,ob:[50,24,15]}};
 
@@ -420,11 +421,13 @@ function image(dt){
   for(const o of actifs){o.r=Math.min(o.R,o.r+(o.R*1.5+60)*dt);tamponne(o);c.strokeStyle='#FFF6C8';c.lineWidth=10;c.globalAlpha=.75*(1-o.r/o.R)+.1;c.beginPath();c.arc(o.x,o.y,o.r,0,TAU);c.stroke();c.globalAlpha=1}
   actifs=actifs.filter(o=>o.r<o.R);
   const L=[];
-  for(const [x,y] of PALMIERS)L.push([y,()=>{ombre(x,y,56);pose((vif(x,y)?IMG:GRIS).palmier,'palmier',x,y,{rot:calme.matches?0:Math.sin(temps*.8+x)*.012})}]);
+  const passe=(id,n,x,y)=>{const a=ART[n],w=a.h*a.vb[2]/a.vb[3],k=chien.y,der=phase==='jeu'&&w>90&&k<y-6&&k>y-a.h&&Math.abs(chien.x-x)<w*.5+20;   // on voit Nunavik à travers
+    return fondu[id]=(fondu[id]??1)+((der?.38:1)-(fondu[id]??1))*.14};
+  for(const [x,y] of PALMIERS)L.push([y,()=>{ombre(x,y,56);pose((vif(x,y)?IMG:GRIS).palmier,'palmier',x,y,{rot:calme.matches?0:Math.sin(temps*.8+x)*.012,alpha:passe('p'+x+y,'palmier',x,y)})}]);
   for(const o of OBJETS){const f=faits.has(o.id);
     if(o.type==='dechet'){if(!f)L.push([o.y,()=>{ombre(o.x,o.y,20);pose(IMG[o.art],o.art,o.x,o.y+4,{rot:Math.sin(temps*2+o.x)*.06})}]);continue}
     if(R&&R.o===o)continue;const n=f?o.s1:o.s0,s=secoue[o.id]&&temps-secoue[o.id]<.1?Math.sin(temps*50)*(DEUX.includes(o.type)?.02:.04):0;
-    L.push([o.plat?0:o.y,()=>{if(o.om)ombre(o.x,o.y-4,o.om);pose((f?IMG:GRIS)[n],n,o.x,o.y+(o.flotte?Math.sin(temps*1.2)*5:0),{rot:s+(o.flotte?Math.sin(temps)*.012:0)})}])}
+    L.push([o.plat?0:o.y,()=>{if(o.om)ombre(o.x,o.y-4,o.om);pose((f?IMG:GRIS)[n],n,o.x,o.y+(o.flotte?Math.sin(temps*1.2)*5:0),{rot:s+(o.flotte?Math.sin(temps)*.012:0),alpha:o.plat?1:passe(o.id,n,o.x,o.y)})}])}
   if(!R){const m=chien.repos<.12,saut=(q,h=9)=>Math.abs(Math.sin(q))*h,danse=phase==='fete';
   L.push([chien.y,()=>{ombre(chien.x,chien.y,42);const n=m?(chien.marche/34&1?'dogA':'dogB'):danse?'dogH':'dogS';pose(IMG[n],n,chien.x,chien.y+4-(m?saut(chien.marche/22,6):danse?saut(temps*6,12):0),{flip:chien.flip,sy:m?1:1+Math.sin(temps*2.4)*.012})}]);
   const r=amis.rachel,rn=danse?'rachelN':'rachel';L.push([r.y,()=>{ombre(r.x,r.y,36);pose(IMG[rn],rn,r.x,r.y+4-(r.v>20?saut(r.m/24,7):danse?saut(temps*5,9):0),{flip:r.flip,rot:r.v>20?Math.sin(r.m/24)*.035:danse?Math.sin(temps*5)*.05:0})}]);
@@ -510,7 +513,7 @@ function charge(id){                                               // installe u
 }
 function prepare(){                                                // remet l'équipe au départ
   const [x,y]=lieu.depart;vide();for(const o of OBJETS)if(faits.has(o.id))colore(o.x,o.cy||o.y-20,RAYON[o.type],true);if(calcul()>=100)colore(W/2,H/2,1300,true);
-  nuit=0;feux=[];eclats=[];secoue={};guide=null;trace.length=0;Object.assign(chien,{x,y,vx:0,vy:0});cam.x=x;cam.y=y;
+  fondu={};nuit=0;feux=[];eclats=[];secoue={};guide=null;trace.length=0;Object.assign(chien,{x,y,vx:0,vy:0});cam.x=x;cam.y=y;
   [['rachel',-80,-10],['basile',80,10],['perle',110,-70],['gaston',-165,20],['coco',170,-10],['dalia',75,-80]].forEach(([n,a,b])=>Object.assign(amis[n],{x:x+a,y:y+b,file:[],t:0,coup:0}));
   $('fete').hidden=$('cote').hidden=$('postale').hidden=true;document.body.classList.remove('fete');tableau();
 }
