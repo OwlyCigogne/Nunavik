@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Nunavik, l’éclat de la Riviera</title>
-<meta name="claude:search" content="Jeu doux et sans stress pour téléphone et tablette. On guide au doigt Nunavik, un petit yorkshire à couronne, sur une Côte d’Azur devenue grise, dans un port puis une villa avec piscine. On ramasse les déchets, on frotte un yacht ou une décapotable, des amis animaux rallument les lampadaires, taillent les buissons et réparent les meubles, puis une fête de nuit commence avec des feux d’artifice et on garde une carte postale. Dessin animé à l’encre, vu d’en haut.">
+<meta name="claude:search" content="Jeu doux et sans stress pour téléphone et tablette. On guide au doigt Nunavik, un petit yorkshire à couronne, sur une Côte d’Azur devenue grise, du port à la salle de bal de Monaco, en passant par une villa, une paillote, un voilier, un cinéma et un jardin. On ramasse les déchets, on frotte un yacht ou une décapotable, des amis animaux rallument les lampadaires, taillent les buissons et réparent les meubles, puis une fête de nuit commence avec des feux d’artifice et on garde une carte postale. Dessin animé à l’encre, vu d’en haut.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#35B4DC">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Leckerli+One&display=swap">
@@ -30,13 +30,15 @@ button.clair{background:var(--papier)}
 #equipe span{white-space:nowrap;border-radius:14px}
 #equipe .pret{transform:translateY(-22px);font-weight:600}
 #equipe .pret canvas{width:min(84px,19vw);height:min(84px,19vw)}
+#equipe.plein{width:min(calc(100% - 14px),620px);padding-left:5px;padding-right:5px}
+#equipe.plein canvas{width:min(74px,12.4vw);height:min(74px,12.4vw)}#equipe.plein .pret canvas{width:min(84px,15.5vw);height:min(84px,15.5vw)}#equipe.plein span{font-size:13px}#equipe.plein .pret span{padding:3px 7px}
 #equipe .pret span{background:var(--encre);color:#fff;padding:3px 10px}
 #equipe .ok span{color:#23703F}
 #mot{position:fixed;z-index:3;left:50%;bottom:calc(176px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(88vw,520px);width:max-content;text-align:center;background:#fff;border:3px solid var(--encre);border-radius:24px;padding:12px 20px;font-size:18px;line-height:1.3;pointer-events:none;transition:opacity .4s}
 #mot.non{opacity:0}
 .fete #mot{bottom:calc(92px + env(safe-area-inset-bottom))}
 #mot.rachel{border-radius:24px 24px 24px 5px}
-@media (max-height:520px){#equipe{padding:5px 8px 4px;width:340px}#equipe canvas{width:50px;height:50px}#equipe .pret canvas{width:58px;height:58px}#equipe button{font-size:13px;gap:1px}#mot{bottom:calc(124px + env(safe-area-inset-bottom));font-size:16px;padding:8px 16px}.rub #equipe{visibility:hidden}.rub #mot{bottom:auto;top:14px;left:14px;transform:none}#vue h2{font-size:18px!important}#vue #timbre{width:46px!important}}
+@media (max-height:520px){#equipe.plein{width:430px;padding:5px 8px 4px}#equipe.plein canvas{width:50px;height:50px}#equipe.plein .pret canvas{width:58px;height:58px}#equipe{padding:5px 8px 4px;width:340px}#equipe canvas{width:50px;height:50px}#equipe .pret canvas{width:58px;height:58px}#equipe button{font-size:13px;gap:1px}#mot{bottom:calc(124px + env(safe-area-inset-bottom));font-size:16px;padding:8px 16px}.rub #equipe{visibility:hidden}.rub #mot{bottom:auto;top:14px;left:14px;transform:none}#vue h2{font-size:18px!important}#vue #timbre{width:46px!important}}
 .voile{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
 </style>
 </head>
@@ -110,7 +112,7 @@ button.clair{background:var(--papier)}
   <div id="vue"><canvas id="photo" aria-label="Le port en couleurs, avec toute l’équipe"></canvas><div><h2 id="bisous">Bisous du port</h2><canvas id="timbre" aria-hidden="true"></canvas></div></div>
   <div class="rang"><button id="garder" type="button">Garder la carte</button><button id="encore" class="clair" type="button">Rejouer le port</button></div>
 </section></div>
-<div id="ami" class="voile" hidden><section role="dialog" aria-modal="true" aria-labelledby="amit"><canvas id="amiv" aria-hidden="true"></canvas><h2 id="amit">Gaston rejoint l’équipe</h2><p>Le chat menuisier répare tout ce qui est cassé.</p><button id="amib" type="button">Bienvenue !</button></section></div>
+<div id="ami" class="voile" hidden><section role="dialog" aria-modal="true" aria-labelledby="amit"><canvas id="amiv" aria-hidden="true"></canvas><h2 id="amit">Gaston rejoint l’équipe</h2><p id="amip">Le chat menuisier répare tout ce qui est cassé.</p><button id="amib" type="button">Bienvenue !</button></section></div>
 <div id="cote" class="voile" hidden><section role="dialog" aria-modal="true" aria-labelledby="cotet">
   <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H84C78 14 90 24 82 40S90 62 84 76S80 92 74 100H0Z" fill="#F6E3BB"/><path d="M0 0H13C22 22 8 40 11 60S20 84 13 100H0Z" fill="#A9D39A"/><path id="route" d="" fill="none" stroke="#3B2A3A" stroke-width="4" stroke-dasharray=".1 11" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
   <h2 id="cotet">La Riviera</h2><ol id="lieux"></ol>
@@ -118,7 +120,6 @@ button.clair{background:var(--papier)}
 </section></div>
 
 <script src="art.js"></script>
-<script src="villa.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id), cv=$('jeu'), c=cv.getContext('2d');
@@ -148,9 +149,62 @@ const LIEU={
     palmiers:[[50,1490],[1455,1490],[55,700],[1450,700]],obstacles:[[372,1040,268,128],[1190,1190,230,34],[420,600,92,22],[1120,878,112,22]],
     libre:(x,y)=>x>40&&x<W-40&&y>432&&y<1474,
     invites:[['inv0',430,1290],['inv1',1080,1300],['inv2',1180,1400],['coco',605,1290],['dalia',868,1300]],
-    photo:{vue:[425,150,650,560],sprites:[['volet1',1060,396,196],['palmier',470,560,300],['rachel',800,672,285],['gaston',925,690,135],['perleA',560,470,105],['basile',545,690,92],['dogH',670,696,190]]}}
+    photo:{vue:[425,150,650,560],sprites:[['volet1',1060,396,196],['palmier',470,560,300],['rachel',800,672,285],['gaston',925,690,135],['perleA',560,470,105],['basile',545,690,92],['dogH',670,696,190]]}},
+  cannes:{nom:'La paillote',le:'la paillote',a:'à la paillote',du:'de la paillote',carte:'cannes',cle:'nunavik-cannes-1',equipe:['nuna','rachel','perle','gaston','coco'],ami:'coco',
+    points:{dechet:2,lampe:6,repare:10,elec:10,frotte:12},depart:[750,1010],fete:[750,1400],mer:1520,horsMer:()=>false,tir:1650,bouts:1090,centre:[750,1150],
+    objets:[...deja('dechet',[[230,470],[420,620],[1190,480],[1400,960],[560,1130],[930,960],[90,1230],[700,1300],[1190,1130]]),...deja('lampe',[[215,1420],[890,1120],[1370,1400]]),
+      {id:'transat',type:'repare',art:'transat',x:330,y:900,nom:'le parasol',om:120},{id:'cabine',type:'repare',art:'cabine',x:1290,y:760,nom:'la cabine',om:90},
+      {id:'enseigne',type:'elec',art:'enseigne',x:750,y:452,px:750,py:730,nom:'l’enseigne',om:0},{id:'juke',type:'elec',art:'juke',x:1110,y:720,nom:'le juke-box',om:66},
+      {id:'planches',type:'frotte',art:'planches',x:190,y:690,nom:'les planches de surf',om:86},{id:'pedalo',type:'frotte',art:'pedalo',x:1090,y:1600,nom:'le pédalo',px:1090,py:1440,reach:240,flotte:true}],
+    palmiers:[[50,560],[400,470],[1450,520],[45,1040],[1455,1180]],obstacles:[[330,890,115,20],[1290,745,80,24],[1110,712,62,14],[190,682,90,14]],
+    libre:(x,y)=>x>40&&x<W-40&&y>436&&y<1474&&!(x>450&&x<1050&&y<690),
+    invites:[['inv0',440,1290],['inv1',1060,1300],['inv2',1200,1410],['dalia',620,1290],['basile',900,1310]],
+    photo:{vue:[425,300,650,560],sprites:[['enseigne1',750,452,150],['palmier',470,700,300],['juke1',985,745,196],['rachel',815,822,285],['coco',935,846,142],['gaston',560,838,135],['perleA',620,650,100],['dogH',690,848,190]]}},
+  antibes:{nom:'Le voilier',le:'le voilier',a:'au voilier',du:'du voilier',carte:'antibes',cle:'nunavik-antibes-1',equipe:['nuna','rachel','perle','gaston','dalia'],ami:'dalia',
+    points:{dechet:2,lampe:6,repare:10,deco:10,frotte:12},depart:[750,1130],fete:[750,1130],mer:290,horsMer:(x,y)=>pont(x,y,-60),tir:1780,bouts:900,centre:[750,1060],guirlande:[[270,870],[750,800],[1230,870]],
+    objets:[...deja('dechet',[[660,690],[880,640],[590,1070],[910,900],[1140,1200],[330,1080],[990,1330],[570,1400],[1090,1500]]),...deja('lampe',[[330,1570],[1170,1570],[750,500]]),
+      {id:'voile',type:'repare',art:'voile',x:750,y:840,nom:'la voile',om:70},{id:'canot',type:'repare',art:'canot',x:1040,y:1070,nom:'le canot',om:115},
+      {id:'fanions',type:'deco',art:'fanions',x:520,y:930,nom:'les fanions',om:0},{id:'salon',type:'deco',art:'salon',x:440,y:1290,nom:'le salon',om:130},
+      {id:'barre',type:'frotte',art:'barre',x:750,y:1510,nom:'la barre',om:60},{id:'longuevue',type:'frotte',art:'longuevue',x:1010,y:790,nom:'la longue-vue',om:56}],
+    palmiers:[],obstacles:[[750,830,64,16],[1040,1055,105,20],[440,1275,118,22],[750,1500,54,16],[1010,784,50,12],[750,625,84,24],[750,1262,138,52],[374,926,14,8],[666,926,14,8]],
+    libre:(x,y)=>pont(x,y,44),
+    invites:[['inv0',480,1080],['inv1',1010,1170],['coco',590,1010],['basile',610,1190],['inv2',930,1020]],
+    photo:{vue:[425,560,650,560],sprites:[['voile1',750,900,430],['salon1',520,985,150],['canot1',985,960,130],['rachel',830,1080,285],['dalia',950,1096,145],['gaston',560,1092,135],['perleA',540,760,100],['dogH',690,1104,190]]}},
+  cinema:{nom:'Le cinéma',le:'le cinéma',a:'au cinéma',du:'du Festival',carte:'cinema',cle:'nunavik-cinema-1',equipe:['nuna','rachel','gaston','coco','dalia'],
+    points:{dechet:2,repare:10,elec:10,deco:10,frotte:10},depart:[750,1330],fete:[750,1420],mer:1590,horsMer:()=>false,tir:1700,bouts:1190,centre:[750,1150],guirlande:[[60,1150],[400,1090],[1100,1090],[1440,1150]],
+    objets:[...deja('dechet',[[110,600],[560,640],[950,610],[1380,620],[600,900],[920,1010],[120,960],[560,1230],[980,1420],[1400,1200]]),
+      {id:'tapis',type:'deco',art:'tapis',x:750,y:1250,px:750,py:680,cy:860,bh:720,nom:'le tapis rouge',om:0,plat:true},{id:'bouquet',type:'deco',art:'bouquet',x:390,y:1330,nom:'le bouquet',om:52},
+      {id:'fauteuils',type:'repare',art:'fauteuils',x:390,y:980,nom:'les fauteuils',om:130},{id:'camera',type:'repare',art:'camera',x:1120,y:960,nom:'la caméra',om:62},
+      {id:'ecran',type:'elec',art:'ecran',x:750,y:426,px:750,py:590,nom:'l’écran géant',om:0,reach:150},{id:'projo',type:'elec',art:'projo',x:1130,y:1310,nom:'le projecteur',om:62},
+      {id:'etoile',type:'frotte',art:'etoilor',x:1160,y:700,nom:'l’étoile d’or',om:74},{id:'popcorn',type:'frotte',art:'popcorn',x:340,y:710,nom:'le chariot à pop-corn',om:90}],
+    palmiers:[[50,1480],[1455,1480],[50,780],[1450,840]],obstacles:[[390,966,130,22],[1120,950,56,16],[390,1322,48,14],[1130,1300,56,16],[1160,690,70,18],[340,700,84,18]],
+    libre:(x,y)=>x>40&&x<W-40&&y>452&&y<1474&&(y>566||Math.abs(x-750)<180),
+    invites:[['inv0',505,1290],['inv1',1035,1290],['perleA',560,1180],['basile',620,1330],['inv2',1180,1430]],
+    photo:{vue:[425,60,650,560],sprites:[['ecran1',750,420,352],['tapis1',750,1250,790],['etoilor',1000,520,170],['bouquet1',490,510,150],['rachel',830,585,275],['coco',945,600,135],['gaston',545,592,128],['dalia',995,606,130],['dogH',690,606,185]]}},
+  jardin:{nom:'Le jardin',le:'le jardin',a:'au jardin',du:'du jardin',carte:'jardin',cle:'nunavik-jardin-1',equipe:['nuna','rachel','perle','basile','gaston'],buisson:'cact',
+    points:{dechet:2,lampe:6,buisson:6,repare:9,frotte:11},depart:[750,1250],fete:[750,1420],mer:1590,horsMer:()=>false,tir:1700,bouts:1200,centre:[750,1150],guirlande:[[60,1180],[400,1130],[1000,1130],[1440,1180]],
+    objets:[...deja('dechet',[[110,480],[430,480],[830,480],[1420,700],[760,720],[900,1160],[700,1240],[60,1220],[1200,1130]]),...deja('lampe',[[400,1450],[1000,1440],[1180,900]]),...deja('buisson',[[110,900],[770,850],[1420,830],[960,1000]]),
+      {id:'pergola',type:'repare',art:'pergola',x:510,y:720,nom:'la pergola',om:0},{id:'serre',type:'repare',art:'serre',x:980,y:740,nom:'la serre',om:150},
+      {id:'bassin',type:'frotte',art:'bassin',x:340,y:1240,px:340,py:1090,nom:'le bassin',om:0,reach:365,plat:true,bh:210},{id:'tortue',type:'frotte',art:'tortue',x:1090,y:1300,nom:'la tortue de pierre',om:120}],
+    palmiers:[[1460,1300],[45,760]],obstacles:[[340,1090,262,114],[1090,1288,124,22],[980,722,148,28],[364,708,20,10],[656,708,20,10],[510,704,70,14],[750,1000,70,22]],
+    libre:(x,y)=>x>40&&x<W-40&&y>456&&y<1474,
+    invites:[['inv0',480,1320],['inv1',1080,1400],['coco',600,1300],['dalia',868,1300],['inv2',1210,1430]],
+    photo:{vue:[425,320,650,560],sprites:[['pergola1',560,760,250],['serre1',950,730,250],['cact1',1020,850,150],['rachel',820,845,285],['basile',920,862,92,1],['gaston',545,852,130],['perleA',740,560,100],['dogH',685,866,190]]}},
+  monaco:{nom:'La salle de bal',le:'la salle de bal',a:'à Monaco',du:'de Monaco',carte:'monaco',cle:'nunavik-monaco-1',equipe:['nuna','rachel','perle','basile','gaston','coco','dalia'],
+    points:{dechet:2,lampe:5,buisson:5,repare:10,elec:12,deco:10,frotte:10},depart:[750,1200],fete:[750,1130],mer:1590,horsMer:()=>false,tir:1720,bouts:880,centre:[750,900],guirlande:[[20,800],[440,740],[1060,740],[1480,800]],
+    objets:[...deja('dechet',[[460,530],[1000,540],[480,960],[1010,1000],[620,1240],[900,1270],[330,1200],[1120,1400],[560,1440]]),...deja('lampe',[[260,1450],[1240,1450]]),...deja('buisson',[[110,1060],[1390,1080]]),
+      {id:'trone',type:'repare',art:'trone',x:750,y:760,nom:'le trône',om:74},{id:'lustre',type:'elec',art:'lustre',x:750,y:345,px:750,py:520,nom:'le lustre',om:0,reach:160},
+      {id:'rideaux',type:'deco',art:'rideaux',x:200,y:424,px:200,py:520,nom:'les rideaux',om:0},{id:'buffet',type:'deco',art:'buffet',x:1180,y:860,nom:'le buffet',om:140},
+      {id:'piano',type:'frotte',art:'piano',x:300,y:830,nom:'le piano',om:140},{id:'miroir',type:'frotte',art:'miroir',x:1290,y:426,px:1290,py:520,nom:'le miroir',om:0}],
+    palmiers:[],obstacles:[[750,745,70,22],[1180,840,134,26],[300,812,142,26],[20,1290,40,20],[1480,1290,40,20]],
+    libre:(x,y)=>x>40&&x<W-40&&y>470&&y<1474,
+    invites:[['inv0',460,1080],['inv1',1050,1100],['inv2',540,960]],
+    photo:{vue:[425,60,650,560],sprites:[['lustre1',750,330,250],['trone1',560,540,190],['rachel',830,572,275],['basile',905,600,84,1],['gaston',525,604,118],['coco',990,560,130],['dalia',985,610,125],['perleA',610,300,95],['dogH',700,606,185]]}}
 };
+/* le pont du voilier : pointu devant, large derrière */
+const pont=(x,y,m)=>y>330-m*2&&y<1634-m&&Math.abs(x-750)<(y>=1100?470:470*Math.max(0,Math.sin(Math.PI/2*(y-330)/770))**.75)-m;
 let lieu,OBJETS=[],PALMIERS=[],OBSTACLES=[],POINTS={};
+const DEUX=['repare','elec','deco'];                              // objets à deux états : abîmé, puis réparé
 const TYPE={lampe:{s:'lamp',om:26,ob:[20,12,4]},buisson:{s:'bush',om:46,ob:[50,24,15]}};
 
 /* ---------- dessins ---------- */
@@ -197,7 +251,7 @@ const HP=on=>`<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke
 let faits=new Set(),phase='titre',pct=0,nuit=0,temps=0,eclats=[],feux=[],revele=[],actifs=[],secoue={},mots=0,envoye=0;
 const chien={x:0,y:0,vx:0,vy:0,flip:false,marche:0,repos:1};
 const trace=[];
-const amis={rachel:{d:88},perle:{d:118},basile:{d:150},gaston:{d:212}};
+const amis={rachel:{d:88},perle:{d:118},basile:{d:150},gaston:{d:212},coco:{d:270},dalia:{d:325}};
 for(const n in amis)Object.assign(amis[n],{x:0,y:0,file:[],t:0});
 const cam={x:720,y:1000,z:1,w:0,h:0};
 const doigt={on:false,x:0,y:0}, touches=new Set();
@@ -205,9 +259,9 @@ const lis=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){ret
 const cartes=new Set(lis('nunavik-cartes',[]));                      // les cartes postales gagnées
 const garde=()=>ecris(lieu.cle,[...faits]);
 const calcul=()=>OBJETS.reduce((s,o)=>s+(faits.has(o.id)?POINTS[o.type]:0),0);
-const RAYON={dechet:150,lampe:250,buisson:230,repare:340,frotte:400};
+const RAYON={dechet:150,lampe:250,buisson:230,repare:340,elec:340,deco:340,frotte:400};
 
-function dis(t,ms=3800){ $('mot').textContent=t;$('mot').classList.remove('non','rachel');clearTimeout(mots);mots=setTimeout(()=>$('mot').classList.add('non'),ms) }
+function dis(t,ms=3800){ $('mot').style.zIndex='';$('mot').textContent=t;$('mot').classList.remove('non','rachel');clearTimeout(mots);mots=setTimeout(()=>$('mot').classList.add('non'),ms) }
 /* l'équipe : chacun son métier, son anneau de progrès et sa phrase */
 let EQUIPE=[];
 const TOUS=[
@@ -215,7 +269,9 @@ const TOUS=[
   {n:'rachel',nom:'Rachel',type:'frotte',art:'rachel',vue:[60,-8,380,390],verbe:'Frotter',ici:'la prochaine chose à faire briller'},
   {n:'perle',nom:'Perle',type:'lampe',art:'perleA',vue:[118,44,186,186],verbe:'Allumer',ici:'le prochain lampadaire'},
   {n:'basile',nom:'Basile',type:'buisson',art:'basile',vue:[130,36,180,196],verbe:'Tailler',ici:'le prochain buisson'},
-  {n:'gaston',nom:'Gaston',type:'repare',art:'gaston',vue:[40,-6,210,186],verbe:'Réparer',ici:'la prochaine chose à réparer'}];
+  {n:'gaston',nom:'Gaston',type:'repare',art:'gaston',vue:[40,-6,210,186],verbe:'Réparer',ici:'la prochaine chose à réparer'},
+  {n:'coco',nom:'Coco',type:'elec',art:'coco',vue:[44,-6,172,170],verbe:'Brancher',ici:'la prochaine panne de courant'},
+  {n:'dalia',nom:'Dalia',type:'deco',art:'dalia',vue:[24,-34,212,206],verbe:'Décorer',ici:'le prochain coin à décorer'}];
 let guide=null;                                                    // {type,t} : la flèche suit un ami précis
 const liste=t=>OBJETS.filter(o=>o.type===t),nfait=t=>liste(t).filter(o=>faits.has(o.id)).length;
 function portrait(e,part,pret){
@@ -243,7 +299,7 @@ const vif=(x,y)=>revele.some(o=>(o.x-x)**2+(o.y-y)**2<o.r*o.r);
 function paillettes(x,y,n=18,cols=['#FFD84D','#FFFFFF','#FF9CC4','#8FE0F5']){ if(calme.matches)n=n/3|0;for(let i=0;i<n;i++){const a=alea(0,TAU),v=alea(40,190);eclats.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,t:0,d:alea(.5,1.1),r:alea(5,13),c:cols[i%cols.length]})} }
 function reussi(o){
   if(faits.has(o.id))return;faits.add(o.id);garde();tableau();
-  colore(o.x,o.y-20,RAYON[o.type]);paillettes(o.x,o.y-40,o.type==='dechet'?10:26);
+  colore(o.x,o.cy||o.y-20,RAYON[o.type]);paillettes(o.x,o.y-40,o.type==='dechet'?10:26);
   if(o.type==='dechet'){note(660,0,.15,.12,'triangle');note(990,.07,.25,.1,'triangle')}else carillon();
   if(pct>=100)setTimeout(debutFete,1500);
 }
@@ -261,6 +317,8 @@ function agis(o){
   if(o.type==='lampe'){amis.perle.file.push(o);note(880,0,.12,.08);note(1175,.1,.15,.08);dis('Perle s’en occupe !',1800)}
   else if(o.type==='buisson'){amis.basile.file.push(o);note(330,0,.12,.1,'triangle');note(392,.1,.15,.1,'triangle');dis('Basile sort ses ciseaux !',1800)}
   else if(o.type==='repare'){amis.gaston.file.push(o);note(262,0,.12,.1,'triangle');note(330,.1,.15,.1,'triangle');dis('Gaston prend son marteau !',1800)}
+  else if(o.type==='elec'){amis.coco.file.push(o);note(740,0,.1,.08,'square');note(1110,.1,.14,.05,'square');dis('Coco rebranche tout ça !',1800)}
+  else if(o.type==='deco'){amis.dalia.file.push(o);note(784,0,.14,.09,'triangle');note(988,.09,.14,.09,'triangle');note(1175,.18,.2,.09,'triangle');dis('Dalia a une idée !',1800)}
   else ouvreRub(o);
 }
 
@@ -300,9 +358,9 @@ function dessineRub(dt){
 
 /* ---------- fête ---------- */
 const PERSO={inv0:G1,inv1:G2,inv2:G3};
-function placeFete(){ const [x,y]=lieu.fete;phase='fete';chien.flip=false;chien.x=x;chien.y=y;trace.length=0;[['rachel',-80,-25],['basile',80,5],['perle',0,-215],['gaston',-165,10]].forEach(([n,a,b])=>Object.assign(amis[n],{x:x+a,y:y+b,file:[],flip:false}));$('fete').hidden=false;$('equipe').hidden=true;document.body.classList.add('fete') }
+function placeFete(){ const [x,y]=lieu.fete;phase='fete';chien.flip=false;chien.x=x;chien.y=y;trace.length=0;[['rachel',-80,-25],['basile',80,5],['perle',0,-215],['gaston',-165,10],['coco',168,-20],['dalia',88,-90]].forEach(([n,a,b])=>Object.assign(amis[n],{x:x+a,y:y+b,file:[],flip:false}));$('fete').hidden=false;$('equipe').hidden=true;document.body.classList.add('fete') }
 function debutFete(){
-  if(phase!=='jeu')return;phase='attente';colore(W/2,H/2,1300);cartes.add(lieu.id);ecris('nunavik-cartes',[...cartes]);dis(lieu.nom+' a retrouvé tout son éclat !',2600);carillon();
+  if(phase!=='jeu')return;phase='attente';colore(W/2,H/2,1300);cartes.add(lieu.id);ecris('nunavik-cartes',[...cartes]);dis(cartes.size===COTE.length?'Toute la Riviera a retrouvé son éclat !':lieu.nom+' a retrouvé tout son éclat !',2600);carillon();
   setTimeout(()=>{if(phase!=='attente')return;placeFete();dis('C’est la fête ! Touche la mer pour lancer un feu d’artifice.',6000);[500,720,960].forEach((x,i)=>setTimeout(()=>fusee(x,lieu.tir),900+i*500))},2600);
 }
 const mer=(x,y)=>y>lieu.mer&&!lieu.horsMer(x,y);
@@ -335,17 +393,17 @@ function bouge(dt){
   for(const [ox,oy,rx,ry] of OBSTACLES){const u=(x-ox)/(rx+26),w=(y-oy)/(ry+14),q=Math.hypot(u,w);if(q<1&&q>0){x=ox+u/q*(rx+26);y=oy+w/q*(ry+14)}}
   if(lieu.libre(x,chien.y))chien.x=x;if(lieu.libre(chien.x,y))chien.y=y;
   const vit=Math.hypot(chien.vx,chien.vy);if(vit>25){chien.marche+=vit*dt;chien.repos=0;if(Math.abs(chien.vx)>18)chien.flip=chien.vx<0}else chien.repos+=dt;
-  const d=trace[0];if(!d||Math.hypot(d.x-chien.x,d.y-chien.y)>7){trace.unshift({x:chien.x,y:chien.y});if(trace.length>110)trace.pop()}
+  const d=trace[0];if(!d||Math.hypot(d.x-chien.x,d.y-chien.y)>7){trace.unshift({x:chien.x,y:chien.y});if(trace.length>130)trace.pop()}
   for(const {n} of EQUIPE){const a=amis[n];if(!a)continue;if(a.file.length){travail(n,a,dt);continue}
     const t=trace[Math.min(trace.length-1,a.d/7|0)];if(!t||trace.length*7<a.d)continue;const ex=t.x-a.x,ey=t.y-a.y,l=Math.hypot(ex,ey);a.v=0;if(l>6){const s=Math.min(l,(l>160?430:310)*dt);a.x+=ex/l*s;a.y+=ey/l*s;a.v=s/dt;a.m=(a.m||0)+s;if(Math.abs(ex)>5)a.flip=ex<0}}
   if(phase==='jeu')for(const o of OBJETS)if(o.type==='dechet'&&!faits.has(o.id)&&Math.hypot(o.x-chien.x,(o.y-chien.y)*1.3)<52)reussi(o);
 }
-const METIER={perle:{dx:-46,dy:-90,t:.7,fin:'Un lampadaire de plus qui brille.'},basile:{dx:-66,dy:6,t:1.5,fin:'Quelle belle coupe !',c:['#6F8F5A','#8FCB7A','#4FAE68']},gaston:{dx:-78,dy:8,t:1.9,fin:'Solide comme au premier jour !',c:['#C98B4E','#E9B872','#8A5A34']}};
+const METIER={perle:{dx:-46,dy:-90,t:.7,fin:'Un lampadaire de plus qui brille.'},basile:{dx:-66,dy:6,t:1.5,fin:'Quelle belle coupe !',c:['#6F8F5A','#8FCB7A','#4FAE68']},gaston:{dx:-78,dy:8,t:1.9,fin:'Solide comme au premier jour !',c:['#C98B4E','#E9B872','#8A5A34']},coco:{dx:-74,dy:8,t:1.8,fin:'Et la lumière fut !',c:['#FFE46B','#FFFFFF','#8FE0F5']},dalia:{dx:-76,dy:8,t:1.8,fin:'C’est tellement plus joli !',c:['#FF9CC4','#FFD84D','#B58BE0','#8FE0F5']}};
 function travail(n,a,dt){
   const o=a.file[0],m=METIER[n],bx=(o.px||o.x)+m.dx,by=(o.py||o.y)+m.dy,ex=bx-a.x,ey=by-a.y,l=Math.hypot(ex,ey);a.v=0;
   if(l>8){const s=Math.min(l,420*dt);a.x+=ex/l*s;a.y+=ey/l*s;a.v=300;a.m=(a.m||0)+s;a.flip=ex<0;a.t=0}
-  else{a.flip=false;a.t+=dt;const h=ART[o.s0].h;if(m.c){secoue[o.id]=temps;if(Math.random()<dt*14)paillettes(o.x+alea(-50,50),o.y-alea(.3,.85)*h,2,m.c);
-      if(n==='gaston'){if((a.t*3.2|0)!==((a.t-dt)*3.2|0)){note(210,0,.09,.16,'square');note(1300,0,.05,.05,'triangle')}a.coup=Math.abs(Math.sin(a.t*10))}else if((a.t*6|0)!==((a.t-dt)*6|0))note(1800,0,.04,.05,'square')}
+  else{a.flip=false;a.t+=dt;const h=ART[o.s0].h;if(m.c){secoue[o.id]=temps;if(Math.random()<dt*14)paillettes(o.x+alea(-50,50),(o.plat?o.py:o.y-alea(.3,.85)*h),2,m.c);
+      if(n==='gaston'){if((a.t*3.2|0)!==((a.t-dt)*3.2|0)){note(210,0,.09,.16,'square');note(1300,0,.05,.05,'triangle')}a.coup=Math.abs(Math.sin(a.t*10))}else if(n==='coco'){if((a.t*7|0)!==((a.t-dt)*7|0))note(alea(900,2200),0,.04,.03,'square');a.coup=Math.sin(a.t*22)*.4}else if(n==='dalia'){if((a.t*5|0)!==((a.t-dt)*5|0))note(GAMME[(a.t*5|0)%8]*2,0,.14,.05,'triangle');a.coup=Math.sin(a.t*9)*.7}else if((a.t*6|0)!==((a.t-dt)*6|0))note(1800,0,.04,.05,'square')}
     if(a.t>m.t){a.file.shift();a.t=0;a.coup=0;reussi(o);if(pct<100)dis(m.fin,2000)}}
 }
 
@@ -365,24 +423,24 @@ function image(dt){
   for(const [x,y] of PALMIERS)L.push([y,()=>{ombre(x,y,56);pose((vif(x,y)?IMG:GRIS).palmier,'palmier',x,y,{rot:calme.matches?0:Math.sin(temps*.8+x)*.012})}]);
   for(const o of OBJETS){const f=faits.has(o.id);
     if(o.type==='dechet'){if(!f)L.push([o.y,()=>{ombre(o.x,o.y,20);pose(IMG[o.art],o.art,o.x,o.y+4,{rot:Math.sin(temps*2+o.x)*.06})}]);continue}
-    if(R&&R.o===o)continue;const n=f?o.s1:o.s0,s=secoue[o.id]&&temps-secoue[o.id]<.1?Math.sin(temps*50)*(o.type==='repare'?.02:.04):0;
+    if(R&&R.o===o)continue;const n=f?o.s1:o.s0,s=secoue[o.id]&&temps-secoue[o.id]<.1?Math.sin(temps*50)*(DEUX.includes(o.type)?.02:.04):0;
     L.push([o.plat?0:o.y,()=>{if(o.om)ombre(o.x,o.y-4,o.om);pose((f?IMG:GRIS)[n],n,o.x,o.y+(o.flotte?Math.sin(temps*1.2)*5:0),{rot:s+(o.flotte?Math.sin(temps)*.012:0)})}])}
   if(!R){const m=chien.repos<.12,saut=(q,h=9)=>Math.abs(Math.sin(q))*h,danse=phase==='fete';
   L.push([chien.y,()=>{ombre(chien.x,chien.y,42);const n=m?(chien.marche/34&1?'dogA':'dogB'):danse?'dogH':'dogS';pose(IMG[n],n,chien.x,chien.y+4-(m?saut(chien.marche/22,6):danse?saut(temps*6,12):0),{flip:chien.flip,sy:m?1:1+Math.sin(temps*2.4)*.012})}]);
   const r=amis.rachel,rn=danse?'rachelN':'rachel';L.push([r.y,()=>{ombre(r.x,r.y,36);pose(IMG[rn],rn,r.x,r.y+4-(r.v>20?saut(r.m/24,7):danse?saut(temps*5,9):0),{flip:r.flip,rot:r.v>20?Math.sin(r.m/24)*.035:danse?Math.sin(temps*5)*.05:0})}]);
-  const b=amis.basile;L.push([b.y,()=>{ombre(b.x,b.y,32);pose(IMG.basile,'basile',b.x,b.y+4-(b.v>20?saut(b.m/16,5):danse?saut(temps*7+1,9):0),{flip:b.flip})}]);
-  if(EQUIPE.some(e=>e.n==='gaston')){const g=amis.gaston;L.push([g.y,()=>{ombre(g.x,g.y,36);pose(IMG.gaston,'gaston',g.x,g.y+4-(g.v>20?saut(g.m/19,7):danse?saut(temps*5.5+2,10):0),{flip:g.flip,rot:(g.coup||0)*.16})}])}
+  const la=n=>EQUIPE.some(e=>e.n===n);if(la('basile')){const b=amis.basile;L.push([b.y,()=>{ombre(b.x,b.y,32);pose(IMG.basile,'basile',b.x,b.y+4-(b.v>20?saut(b.m/16,5):danse?saut(temps*7+1,9):0),{flip:b.flip})}])}
+  for(const n of ['gaston','coco','dalia'])if(la(n)){const g=amis[n];L.push([g.y,()=>{ombre(g.x,g.y,36);pose(IMG[n],n,g.x,g.y+4-(g.v>20?saut(g.m/19,7):danse?saut(temps*5.5+g.d,10):0),{flip:g.flip,rot:(g.coup||0)*.16})}])}
   if(danse)lieu.invites.forEach(([im,vx,vy],i)=>L.push([vy,()=>{ombre(vx,vy,34);pose(IMG[im],PERSO[im]?'rachelN':im,vx,vy+4-saut(temps*5+i*1.3,11),{rot:Math.sin(temps*5+i)*.06,flip:i%2===1,alpha:Math.min(1,nuit*2)})}]))}
   L.sort((a,b)=>a[0]-b[0]).forEach(q=>q[1]());
-  if(!R){const p=amis.perle,h=p.file.length?0:118,yy=p.y-h+Math.sin(temps*3)*8;p.dx=(p.dx||0)+((p.file.length?0:chien.x+(chien.flip?-1:1)*95-p.x)-(p.dx||0))*Math.min(1,dt*3);const px=p.x+p.dx;ombre(px,p.y+(p.file.length?90:0),20);
+  if(!R&&EQUIPE.some(e=>e.n==='perle')){const p=amis.perle,h=p.file.length?0:118,yy=p.y-h+Math.sin(temps*3)*8;p.dx=(p.dx||0)+((p.file.length?0:chien.x+(chien.flip?-1:1)*95-p.x)-(p.dx||0))*Math.min(1,dt*3);const px=p.x+p.dx;ombre(px,p.y+(p.file.length?90:0),20);
   const pn=(temps*(p.v>20?7:3.5)|0)%2?'perleA':'perleB';pose(IMG[pn],pn,px,yy,{flip:p.flip})}
   /* nuit */
   nuit+=((phase==='fete'?1:0)-nuit)*Math.min(1,dt*1.1);
   if(nuit>.01){
     c.globalCompositeOperation='multiply';c.globalAlpha=nuit;c.fillStyle='#8C8EDE';c.fillRect(cam.x-vw/2-2,cam.y-vh/2-2,vw+4,vh+4);c.globalCompositeOperation='lighter';c.globalAlpha=1;
-    for(const o of OBJETS)if(o.type==='lampe'){lueur(o.x,o.y-190,210,'#FFC65A',.55*nuit);lueur(o.x,o.y,150,'#FFB347',.3*nuit)}
+    for(const o of OBJETS)if(o.type==='lampe'){lueur(o.x,o.y-190,210,'#FFC65A',.55*nuit);lueur(o.x,o.y,150,'#FFB347',.3*nuit)}else if(o.type==='elec')lueur(o.x,o.y-ART[o.s1].h*.5,230,'#FFD98A',.5*nuit);
     lueur(...lieu.centre,300,'#FFC98A',.3*nuit);lueur(chien.x,chien.y-60,190,'#FFB765',.5*nuit);lueur(amis.rachel.x,amis.rachel.y-120,170,'#FFB765',.4*nuit);c.globalCompositeOperation='source-over';
-    const la=[[60,lieu.bouts],...OBJETS.filter(o=>o.type==='lampe').map(o=>[o.x,o.y-205]),[1440,lieu.bouts]],cg=['#FFD84D','#FF7FB0','#7CE0FF','#B6F28A','#FFFFFF'];
+    const la=lieu.guirlande||[[60,lieu.bouts],...OBJETS.filter(o=>o.type==='lampe').map(o=>[o.x,o.y-205]),[1440,lieu.bouts]],cg=['#FFD84D','#FF7FB0','#7CE0FF','#B6F28A','#FFFFFF'];
     for(let i=0;i<la.length-1;i++){const [x0,y0]=la[i],[x1,y1]=la[i+1],qx=(x0+x1)/2,qy=(y0+y1)/2+90;c.globalAlpha=nuit;c.strokeStyle='#201B1A';c.lineWidth=4;c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo(qx,qy,x1,y1);c.stroke();
       for(let j=1;j<9;j++){const t=j/9,x=(1-t)**2*x0+2*t*(1-t)*qx+t*t*x1,y=(1-t)**2*y0+2*t*(1-t)*qy+t*t*y1+9,k=cg[(i+j)%5];c.globalCompositeOperation='lighter';lueur(x,y,34,k,nuit*(.45+.25*Math.sin(temps*3+j*2)));c.globalCompositeOperation='source-over';c.globalAlpha=nuit;c.fillStyle=k;c.strokeStyle='#201B1A';c.lineWidth=3;c.beginPath();c.arc(x,y,9,0,TAU);c.fill();c.stroke()}}
     c.globalAlpha=1}
@@ -395,7 +453,7 @@ function image(dt){
   if(phase==='jeu'&&!R&&cam.z<cam.z0*1.2){
     dock();if(guide&&((guide.t-=dt)<0||!liste(guide.type).some(o=>!faits.has(o.id))))guide=null;
     for(const o of dispo()){const q=bulle(o),s=1+Math.sin(temps*4)*.06;c.save();c.translate(q.x,q.y);c.scale(s,s);c.lineJoin='round';c.fillStyle='#fff';c.strokeStyle='#201B1A';c.lineWidth=6;c.beginPath();c.arc(0,0,44,Math.PI*.62,Math.PI*2.38);c.lineTo(0,66);c.closePath();c.fill();c.stroke();
-      if(o.type==='frotte'){etoile(c,0,0,33,'#201B1A');etoile(c,0,0,24,'#FFD84D');etoile(c,22,-20,14,'#201B1A');etoile(c,22,-20,9,'#fff')}else{const [n,y,k]={lampe:['perleB',37,.8],buisson:['basile',28,.85],repare:['gaston',52,.86]}[o.type];c.beginPath();c.arc(0,0,39,0,TAU);c.clip();pose(IMG[n],n,0,y,{k})}c.restore()}
+      if(o.type==='frotte'){etoile(c,0,0,33,'#201B1A');etoile(c,0,0,24,'#FFD84D');etoile(c,22,-20,14,'#201B1A');etoile(c,22,-20,9,'#fff')}else{const [n,y,k]={lampe:['perleB',37,.8],buisson:['basile',28,.85],repare:['gaston',52,.86],elec:['coco',52,.86],deco:['dalia',56,.86]}[o.type];c.beginPath();c.arc(0,0,39,0,TAU);c.clip();pose(IMG[n],n,0,y,{k})}c.restore()}
     const reste=OBJETS.filter(o=>!faits.has(o.id)&&!enCours(o)&&(!guide||o.type===guide.type));let b0=null,bd=1e9;for(const o of reste){const d=Math.hypot((o.px||o.x)-chien.x,(o.py||o.y)-chien.y);if(d<bd){bd=d;b0=o}}
     if(b0){const x=b0.px||b0.x,y=b0.py||b0.y,hx=vw/2-46,hy=vh/2-150/cam.z,ex=x-cam.x,ey=y-cam.y;if(Math.abs(ex)>vw/2-20||ey>vh/2-150/cam.z||ey<-vh/2+150){const s=Math.min(hx/Math.max(1,Math.abs(ex)),(ey<0?hy-130/cam.z:hy)/Math.max(1,Math.abs(ey))),a=Math.atan2(ey,ex);c.save();c.translate(cam.x+ex*s,cam.y+ey*s);c.rotate(a);c.translate(Math.sin(temps*5)*5,0);c.lineJoin='round';c.fillStyle='#FFD84D';c.strokeStyle='#201B1A';c.lineWidth=6;c.beginPath();c.moveTo(26,0);c.lineTo(-14,-24);c.lineTo(-5,0);c.lineTo(-14,24);c.closePath();c.stroke();c.fill();c.restore()}}
   }
@@ -430,52 +488,67 @@ const GRAND={};
 /* ---------- démarrage ---------- */
 function vide(){ mixg.setTransform(1,0,0,1,0,0);mixg.drawImage(mapC,0,0);mixg.globalCompositeOperation='saturation';mixg.fillStyle='#808080';mixg.fillRect(0,0,mix.width,mix.height);mixg.globalCompositeOperation='multiply';mixg.fillStyle='#BFC1CA';mixg.fillRect(0,0,mix.width,mix.height);mixg.globalCompositeOperation='source-over';revele=[];actifs=[] }
 let echS=1;                                                        // finesse des personnages
+const apporte=async id=>{                                         // les dessins d'un lieu arrivent en arrière-plan
+  const n=LIEU[id].carte;for(let t=0;!ART[n]&&document.readyState!=='complete'&&t<300;t++)await new Promise(r=>setTimeout(r,100));
+  if(!ART[n])await new Promise((ok,non)=>{const e=document.createElement('script');e.src=n+'.js';e.onload=ok;e.onerror=()=>{e.remove();non()};document.head.append(e)});
+};
 const image1=n=>IMG[n]||(IMG[n]=PERSO[n]?dessine('rachelN',echS,PERSO[n]):dessine(n,echS));
 function charge(id){                                               // installe un lieu
   lieu=LIEU[id];lieu.id=id;ecris('nunavik-lieu',id);POINTS=lieu.points;PALMIERS=lieu.palmiers;OBJETS=lieu.objets;
-  for(const o of OBJETS){const t=TYPE[o.type];if(o.type==='dechet')o.art=o.s0='dechet'+OBJETS.indexOf(o)%3;else if(t){o.s0=t.s+0;o.s1=t.s+1;o.om=t.om}else if(o.type==='repare'){o.s0=o.art+0;o.s1=o.art+1}else o.s0=o.s1=o.art}
+  for(const o of OBJETS){const t=TYPE[o.type];if(o.type==='dechet')o.art=o.s0='dechet'+OBJETS.indexOf(o)%3;else if(t){const q=lieu[o.type]||t.s;o.s0=q+0;o.s1=q+1;o.om=t.om}else if(DEUX.includes(o.type)){o.s0=o.art+0;o.s1=o.art+1}else o.s0=o.s1=o.art}
   OBSTACLES=[...lieu.obstacles,...OBJETS.filter(o=>TYPE[o.type]).map(o=>{const [a,b,d]=TYPE[o.type].ob;return[o.x,o.y-d,a,b]}),...PALMIERS.map(([x,y])=>[x,y-4,24,14])];
   EQUIPE=TOUS.filter(e=>lieu.equipe.includes(e.n));faits=new Set(lis(lieu.cle,[]).filter(i=>OBJETS.some(o=>o.id===i)));
-  ['dogA','dogB','dogS','dogH','rachel','rachelN','perleA','perleB','basile','gaston','lamp1','bush1','palmier',...lieu.invites.map(v=>v[0]),...OBJETS.flatMap(o=>[o.s0,o.s1||o.s0])].forEach(image1);
+  const besoin=['dogA','dogB','dogS','dogH','rachel','rachelN','perleA','perleB','palmier',...lieu.equipe.slice(2),...lieu.invites.map(v=>v[0]),...OBJETS.flatMap(o=>[o.s0,o.s1||o.s0])].filter(n=>PERSO[n]||ART[n]);
+  for(const B of [IMG,GRIS])for(const n in B)if(!besoin.includes(n)){B[n].width=0;delete B[n]}      // libère la mémoire du lieu précédent
+  besoin.forEach(image1);
   for(const n of ['palmier',...OBJETS.filter(o=>o.type!=='dechet').map(o=>o.s0)])GRIS[n]=GRIS[n]||terne(IMG[n]);
-  mapC=dessine(lieu.carte,EM);if(!mix){mix=document.createElement('canvas');mix.width=mapC.width;mix.height=mapC.height;mixg=mix.getContext('2d')}
-  $('equipe').innerHTML=EQUIPE.map(()=>'<button type="button"><canvas width="168" height="168" aria-hidden="true"></canvas><span></span></button>').join('');
+  if(mapC)mapC.width=0;mapC=dessine(lieu.carte,EM);if(!mix){mix=document.createElement('canvas');mix.width=mapC.width;mix.height=mapC.height;mixg=mix.getContext('2d')}
+  $('equipe').className=EQUIPE.length>5?'plein':'';$('equipe').innerHTML=EQUIPE.map(()=>'<button type="button"><canvas width="168" height="168" aria-hidden="true"></canvas><span></span></button>').join('');
   EQUIPE.forEach((e,i)=>{e.im=e.im||dessine(e.art,130,null,e.vue);e.cle='';e.b=$('equipe').children[i];e.g=e.b.firstChild.getContext('2d');e.b.onclick=()=>toucheAmi(e)});
   $('lieu').textContent=lieu.nom;if(calcul()>=100){cartes.add(id);ecris('nunavik-cartes',[...cartes])}
   prepare();
 }
 function prepare(){                                                // remet l'équipe au départ
-  const [x,y]=lieu.depart;vide();for(const o of OBJETS)if(faits.has(o.id))colore(o.x,o.y-20,RAYON[o.type],true);if(calcul()>=100)colore(W/2,H/2,1300,true);
+  const [x,y]=lieu.depart;vide();for(const o of OBJETS)if(faits.has(o.id))colore(o.x,o.cy||o.y-20,RAYON[o.type],true);if(calcul()>=100)colore(W/2,H/2,1300,true);
   nuit=0;feux=[];eclats=[];secoue={};guide=null;trace.length=0;Object.assign(chien,{x,y,vx:0,vy:0});cam.x=x;cam.y=y;
-  [['rachel',-80,-10],['basile',80,10],['perle',110,-70],['gaston',-165,20]].forEach(([n,a,b])=>Object.assign(amis[n],{x:x+a,y:y+b,file:[],t:0,coup:0}));
+  [['rachel',-80,-10],['basile',80,10],['perle',110,-70],['gaston',-165,20],['coco',170,-10],['dalia',75,-80]].forEach(([n,a,b])=>Object.assign(amis[n],{x:x+a,y:y+b,file:[],t:0,coup:0}));
   $('fete').hidden=$('cote').hidden=$('postale').hidden=true;document.body.classList.remove('fete');tableau();
 }
+const AMIS={gaston:['Gaston rejoint l’équipe','Le chat menuisier répare tout ce qui est cassé.','La villa a besoin de nous. Va voir les volets avec Gaston !'],
+  coco:['Coco rejoint l’équipe','Le perroquet électricien remet le courant partout.','Plus de courant à la paillote ! Va voir l’enseigne avec Coco.'],
+  dalia:['Dalia rejoint l’équipe','La caniche décoratrice rend tout plus joli.','Ce voilier est bien triste. Va voir les fanions avec Dalia !']};
 function entre(){ audio();$('titre').hidden=true;$('haut').hidden=$('equipe').hidden=false;phase='jeu';cv.focus({preventScroll:true});tableau();
   if(pct>=100){placeFete();dis('La fête continue ! Touche la mer.',5000)}
-  else if(lieu.ami&&!faits.size){const im=dessine(lieu.ami,2.6),q=$('amiv');q.width=im.width;q.height=im.height;q.getContext('2d').drawImage(im,0,0);$('ami').hidden=false;$('amib').focus()}
+  else if(lieu.ami&&!faits.size){const [nt,np]=AMIS[lieu.ami];$('amit').textContent=nt;$('amip').textContent=np;const im=dessine(lieu.ami,2.6),q=$('amiv');q.width=im.width;q.height=im.height;q.getContext('2d').drawImage(im,0,0);$('ami').hidden=false;$('amib').focus()}
+  else if(lieu.id==='monaco'&&!pct)dis('Toute l’équipe est là pour préparer le grand bal !',6000);
   else dis(pct?'Suis la flèche jaune pour finir de réparer '+lieu.le+'.':'Tout est devenu terne. Garde le doigt appuyé pour guider Nunavik !',6000) }
 const recommence=()=>{faits.clear();garde();prepare()};
-$('amib').onclick=()=>{audio();$('ami').hidden=true;carillon();cv.focus({preventScroll:true});dis('La villa a besoin de nous. Va voir les volets avec Gaston !',5000)};
+$('amib').onclick=()=>{audio();$('ami').hidden=true;carillon();cv.focus({preventScroll:true});dis(AMIS[lieu.ami][2],5000)};
 $('jouer').onclick=entre;$('zero').onclick=()=>{recommence();entre()};
 /* cartes postales */
 let vueCarte='port';
-function postale(id){ const l=LIEU[id];vueCarte=id;$('bisous').textContent='Bisous '+l.du;$('encore').textContent='Rejouer '+l.le;$('photo').setAttribute('aria-label',l.nom+' en couleurs, avec toute l’équipe');
+async function postale(id){ try{await apporte(id)}catch(e){return perdu()}
+  const l=LIEU[id];vueCarte=id;$('bisous').textContent='Bisous '+l.du;$('encore').textContent='Rejouer '+l.le;$('photo').setAttribute('aria-label',l.nom+' en couleurs, avec toute l’équipe');
   const q=$('photo'),[X,Y,L,Ht]=l.photo.vue,k=1.5;q.width=L*k;q.height=Ht*k;const g=q.getContext('2d');g.drawImage(dessine(l.carte,Ht*k,null,l.photo.vue),0,0,q.width,q.height);
   for(const [n,x,y,h,f] of l.photo.sprites){const a=ART[n],w=h*a.vb[2]/a.vb[3],im=dessine(n,k*h/a.h);g.save();g.translate((x-X)*k,(y-Y)*k);if(f)g.scale(-1,1);g.drawImage(im,-w/2*k,-h*k,w*k,h*k);g.restore()}
   const t=$('timbre'),v=dessine('dogS',190,null,[190,70,540,590]);t.width=v.width;t.height=v.height;t.getContext('2d').drawImage(v,0,0);
   $('cote').hidden=true;$('postale').hidden=false;$('garder').focus();carillon() }
 /* la côte, du port à Monaco */
-const COTE=[['Le port',30,81,'port'],['La villa',66,71,'villa'],['La paillote de Cannes',28,61],['Le voilier d’Antibes',69,51],['Le cinéma du Festival',28,41],['Le jardin exotique',69,31],['La salle de bal de Monaco',30,20]];
+const COTE=[['Le port',30,81,'port'],['La villa',66,71,'villa'],['La paillote de Cannes',28,61,'cannes'],['Le voilier d’Antibes',69,51,'antibes'],['Le cinéma du Festival',28,41,'cinema'],['Le jardin exotique',69,31,'jardin'],['La salle de bal de Monaco',30,20,'monaco']];
 $('route').setAttribute('d','M'+COTE.map(l=>l[1]+' '+l[2]).join('L'));
 const ouvert=i=>COTE[i][3]&&(i===0||cartes.has(COTE[i][3])||cartes.has(COTE[i-1][3]));
 function cote(){
+  $('cotet').textContent=cartes.size===COTE.length?'La Riviera brille !':'La Riviera';
   $('lieux').innerHTML=COTE.map(([n,x,y,id],i)=>{const f=cartes.has(id),o=ouvert(i),av=i===0||cartes.has(COTE[i-1][3]);
     return `<li class="${x<50?'d':'g'}${o&&!f?' neuf':''}" style="left:${x}%;top:${y}%">${o?`<button type="button" data-l="${id}" aria-label="${f?'Revoir la carte postale : ':'Aller ici : '}${n}">${f?'<svg width="34" height="34" viewBox="-17 -17 34 34" aria-hidden="true"><path d="M0-15L4-4 15 0 4 4 0 15-4 4-15 0-4-4Z" fill="#fff" stroke="#3B2A3A" stroke-width="2.5" stroke-linejoin="round"/></svg>':''}</button>`:'<i></i>'}<span>${n}<small>${f?'Éclatant':o?'À réparer':av?'Bientôt':''}</small></span></li>`}).join('');
   for(const b of $('lieux').querySelectorAll('button'))b.onclick=()=>cartes.has(b.dataset.l)?postale(b.dataset.l):va(b.dataset.l);
   const s=COTE.find((l,i)=>ouvert(i)&&!cartes.has(l[3]));$('suivant').hidden=!s;if(s){$('suivant').textContent='Aller '+LIEU[s[3]].a;$('suivant').onclick=()=>va(s[3])}
   $('postale').hidden=true;$('cote').hidden=false;$('cote').scrollTop=9999;note(523,0,.2,.1,'triangle');note(784,.1,.3,.1,'triangle');
 }
-function va(id,neuf){ audio();phase='attente';if(!lieu||lieu.id!==id)charge(id);if(neuf)recommence();else prepare();entre() }
+const perdu=()=>{dis('Il faut Internet pour ouvrir ce lieu. Réessaie dans un instant.',4500);$('mot').style.zIndex=9};
+let enRoute=false;
+async function va(id,neuf){ if(enRoute)return;enRoute=true;audio();try{await apporte(id)}catch(e){enRoute=false;return perdu()}enRoute=false;
+  phase='attente';if(!lieu||lieu.id!==id)charge(id);if(neuf)recommence();else prepare();entre() }
 $('suite').onclick=()=>postale(lieu.id);
 $('garder').onclick=cote;$('retour').onclick=()=>{$('cote').hidden=true};
 $('encore').onclick=()=>va(vueCarte,true);
@@ -483,18 +556,24 @@ $('son').onclick=()=>{son=!son;audio();if(sortie)sortie.gain.value=son?.5:0;$('s
 $('son').innerHTML=HP(true);
 addEventListener('resize',taille);
 document.addEventListener('visibilitychange',()=>{doigt.on=false;if(ac)document.hidden?ac.suspend():ac.resume()});
-setTimeout(()=>{
+setTimeout(async()=>{
   taille();const petit=Math.min(screen.width,screen.height)<500;EM=petit?1.3:1.4;
   {const s=Math.min(1.7,Math.max(cam.w/1200,cam.h/1400)*cam.T);fondC=dessine('affiche',s);fondG=terne(fondC);
    const l=cam.w/cam.h>1.2,k=(l?cam.h*.9/700:Math.min(Math.max(cam.w/1200,cam.h/1400)*1.02,cam.w/640))*cam.T;
    for(const [n,h] of [['rachelA',610],['basile',158],['dogH',372],['perleA',150],['perleB',150]])GRAND[n]=dessine(n,Math.min(6,h*k/ART[n].h))}
   echS=Math.min(3,cam.z0*cam.T*1.05);
-  const vu=location.hash.slice(1),dernier=lis('nunavik-lieu','port');charge(LIEU[vu]?vu:LIEU[dernier]?dernier:'port');
+  const vu=location.hash.slice(1),dernier=lis('nunavik-lieu','port');let ou=LIEU[vu]?vu:LIEU[dernier]?dernier:'port';try{await apporte(ou)}catch(e){ou='port'}charge(ou);
   $('jouer').textContent=pct?'Reprendre':'Jouer';$('jouer').disabled=false;$('zero').hidden=!pct;
   self.__jeu={get EQUIPE(){return EQUIPE},get OBJETS(){return OBJETS},get faits(){return faits},get lieu(){return lieu},chien,agis,reussi,va,cote,get phase(){return phase},get pct(){return pct},get R(){return R},monde,cam,bulle};
   requestAnimationFrame(tour);
 },30);
 }
 </script>
+<script src="villa.js" defer></script>
+<script src="cannes.js" defer></script>
+<script src="antibes.js" defer></script>
+<script src="cinema.js" defer></script>
+<script src="jardin.js" defer></script>
+<script src="monaco.js" defer></script>
 </body>
 </html>
