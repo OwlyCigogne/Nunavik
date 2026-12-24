@@ -43,7 +43,7 @@ button.clair{background:var(--papier)}
 .nuancier::-webkit-scrollbar,#rayon::-webkit-scrollbar{display:none}
 .nuancier button{flex:none;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;box-shadow:none;display:grid;place-items:center}
 .nuancier button.pris{outline:4px solid var(--encre);outline-offset:-1px;border-color:#fff}
-.nuancier.vide{visibility:hidden}
+.nuancier.vide{visibility:hidden}.morceaux{display:flex;gap:8px;justify-content:center;width:100%}.morceaux[hidden]{display:none}.morceaux button{min-height:44px;padding:4px 14px;font-size:16px;font-weight:500;box-shadow:none;background:#fff}.morceaux button.pris{background:var(--encre);color:#FFF8E8}
 .onglets{display:flex;width:100%;gap:6px}
 .onglets button{flex:1;min-height:44px;padding:6px;font-size:17px;font-weight:500;box-shadow:none;background:none;border-color:transparent}
 .onglets button.pris{background:var(--encre);color:#fff}
@@ -102,13 +102,13 @@ button.clair{background:var(--papier)}
 <div id="gpanneau" class="panneau" role="dialog" aria-labelledby="gtitre" hidden><p id="gtitre"></p><div id="gjauge"><div id="gzone"></div><div id="gcurs"></div></div><p id="gmot" role="status"></p><button id="gtape" type="button">Taper !</button></div>
 <div id="chan" class="panneau" role="dialog" aria-labelledby="chant" hidden><p id="chant"></p><canvas id="chanc" tabindex="0" aria-label="Chantier"></canvas><p id="chanm" role="status"></p></div>
 <div id="cpan" class="panneau" role="dialog" aria-labelledby="cuist" hidden><h2 id="cuist">On cuisine quoi ?</h2><p id="cconseil"></p><div id="cmarm"></div><div id="cingr"></div><div class="rang"><button id="ccuire" type="button">Cuisiner</button><button id="cferme" class="clair" type="button">Fermer</button></div></div>
-<div id="choix" class="panneau" hidden><p id="choixt"></p><div class="nuancier"></div><button id="choixok" type="button">C’est parfait</button></div>
+<div id="choix" class="panneau" hidden><p id="choixt"></p><div id="choixp" class="morceaux" hidden></div><div class="nuancier"></div><button id="choixok" type="button">C’est parfait</button></div>
 <div id="atelier" class="panneau" hidden>
   <div class="onglets"><button type="button" data-o="peindre">Peindre</button><button type="button" data-o="ajouter">Ajouter</button><button type="button" data-o="rachel">Rachel</button></div>
   <div class="onglets" id="onglg" hidden><button type="button" data-o="amis">Amis</button><button type="button" data-o="objets">Objets</button><button type="button" data-o="formes">Formes</button><button type="button" data-o="fond">Fond</button></div>
   <div id="rayon"></div>
   <div id="outils" hidden><b id="outilt"></b><button type="button" data-a="petit" aria-label="Plus petit">−</button><button type="button" data-a="grand" aria-label="Plus grand">+</button><button type="button" data-a="tourne" aria-label="Retourner"><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="#3B2A3A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L2 10l5 6M17 4l5 6-5 6M2 10h20"/></svg></button><button type="button" data-a="enleve">Enlever</button></div>
-  <div class="nuancier"></div>
+  <div id="partp" class="morceaux" hidden></div><div class="nuancier"></div>
   <div class="rang"><button id="defaire" class="clair" type="button">Annuler</button><button id="surprise" class="clair" type="button">Surprise !</button><button id="fini" type="button">Terminé</button></div>
 </div>
 <div id="mot" class="non" role="status"></div>
@@ -264,7 +264,7 @@ button.clair{background:var(--papier)}
   <button id="coteaccueil" class="clair" type="button">Accueil</button><div class="rang"><button id="suivant" class="grand" type="button" hidden></button><button id="retour" class="clair" type="button">Retour à la fête</button></div>
 </section></div>
 
-<script src="art.js"></script>
+<script>const VERS=/github\.io$/.test(location.hostname)?'?v=1c151849':'';document.write('<script src="art.js'+VERS+'"><\/script>')</script>
 <script>
 {
 const $=id=>document.getElementById(id), cv=$('jeu'), c=cv.getContext('2d');
@@ -385,6 +385,11 @@ const TEINTE={banc:['#3FA7C9','#58BEDD'],fontaine:['#E9DCC3'],yacht:['#E0353F'],
   canape1:['#F27A6A','#F9A79A'],chemin1:['#F2A07A'],gramo:['#F2BE2E','#FFE58F'],frigo:['#7FD0C4'],four1:['#F2BE2E'],tablee1:['#E8607A'],lit1:['#F2558F','#FF9CC4'],coiffeuse:['#FFD1E2'],chevet1:['#FFE46B'],baignoire:['#F2A7C3'],lavabo1:['#F2BE2E'],penderie1:['#F2558F','#FF8A4C'],psyche:['#F2BE2E'],malle1:['#C0673A'],panier1:['#8E5BD0'],gamelle:['#5CC4EA'],portrait1:['#8E5BD0']};
 const TENUE={haut:{rachelA:[38,39,48],rachel:[38,39,48]},bas:['#4C7FB0','#2B517A'],chapeau:['#E8BC6A','#F6D68C','#DBA650','#A87428'],bottes:['#8A4F2C'],robe:['#E9DCC3','#B9A57F']};
 const FORT=['toits','volets','coque','fronton','scene','dorures','rosace'];                 // petites zones : couleur franche
+/* certains objets se colorent morceau par morceau : le choix s'écrit « bouee:#F00;eau:#00F » */
+const PARTS={piscine:[['bouee','La bouée',['#FF7FB0']],['bord','Le pourtour',['#FFF3DC','#D8C39C']],['eau','L’eau',['#3FB9E3','#2A9CCB','#D9F5FD']]],
+  bassin:[['fleur','Les fleurs',['#FF9CC4']],['bord','Les pierres',['#EAD6AE','#F3E3C2','#D9C7A2','#E3CFA6']],['eau','L’eau',['#4CC3D9','#2FA3C4','#DDF7FB']]]};
+const litParts=(n,col)=>!col?{}:col.includes(':')?Object.fromEntries(col.split(';').map(q=>q.split(':'))):{[PARTS[n][0][0]]:col};
+const metPart=(n,col,z,v)=>{const q=litParts(n,col);if(v)q[z]=v;else delete q[z];return Object.entries(q).map(e=>e.join(':')).join(';')};
 let DECOR={p:{},c:{},o:[]},tenue={};
 const famille=(h,L,col)=>{const i=L.indexOf(h);return i<0?null:decale(col,clarte(h)-clarte(L[0]))};
 function auto(nom){                                                // la palette à appliquer à ce dessin, s'il y en a une
@@ -396,7 +401,7 @@ function auto(nom){                                                // la palette
     if(i<70)for(const z of ['bas','bottes','robe'])if(tenue[z]){const q=famille(h,TENUE[z],tenue[z]);if(q)return q}
     return h};
   if(a.z){const T={};for(const z in a.z)if(DECOR.p[z]){const b=FORT.includes(z)?mele(DECOR.p[z],'#FFF6E4',.1):mele(DECOR.p[z],'#FFF6E4',.36);for(let k=1;k<a.z[z].length;k++){const[i,d]=a.z[z][k];T[i]=decale(b,d)}}return(h,i)=>T[i]||h}
-  const [base,cl]=nom.split('|'),col=cl||DECOR.c[nom],L=TEINTE[base];return col&&L?h=>famille(h,L,col)||h:null;
+  const [base,cl]=nom.split('|'),col=cl||DECOR.c[nom],L=TEINTE[base];if(col&&PARTS[base]){const q=litParts(base,col);return h=>{for(const [z,,l] of PARTS[base])if(q[z]){const v=famille(h,l,q[z]);if(v)return v}return h}}return col&&L?h=>famille(h,L,col)||h:null;
 }
 function dessine(nom,ech,palette,vue){                             // vue : cadrage sur une partie du dessin
   const a=ART[nom],[x,y,w,h]=vue||a.vb,k=vue?ech/h:a.h/h*ech,t=document.createElement('canvas');
@@ -654,13 +659,20 @@ function nuancier(el,prise,quand){
   const marque=v=>{for(const b of el.children){const p=b.dataset.c===(v||'');b.classList.toggle('pris',p);b.setAttribute('aria-pressed',p)}};marque(prise);const pr=el.querySelector('.pris');el.scrollLeft=pr&&prise?pr.offsetLeft-el.offsetLeft-el.clientWidth/2+23:0;
   for(const b of el.children)b.onclick=()=>{audio();marque(b.dataset.c);note(GAMME[Math.random()*8|0]*2,0,.18,.08,'triangle');quand(b.dataset.c)};
 }
+/* nuancier d'un objet, avec ses morceaux s'il en a */
+let partie='';
+function nuancierObjet(el,rang,n,col,quand){ rang.innerHTML='';rang.hidden=!PARTS[n];if(!PARTS[n])return nuancier(el,col,quand);
+  if(!PARTS[n].some(q=>q[0]===partie))partie=PARTS[n][0][0];
+  rang.innerHTML=PARTS[n].map(([z,t])=>`<button type="button" data-z="${z}" class="${z===partie?'pris':''}" aria-pressed="${z===partie}">${t}</button>`).join('');
+  for(const b of rang.children)b.onclick=()=>{note(660,0,.08,.06);partie=b.dataset.z;nuancierObjet(el,rang,n,col,quand)};
+  nuancier(el,litParts(n,col)[partie],v=>{col=metPart(n,col,partie,v);quand(col)}) }
 const retouche=(n)=>{ for(const B of [IMG])if(B[n])delete B[n];image1(n) };
 function teinteObjet(n,col){ if(col)DECOR.c[n]=col;else delete DECOR.c[n];retouche(n);gardeDecor() }
 
 /* juste après une réparation */
 let choix=null,dejaPinceau=lis('nunavik-pinceau',false);
 function ouvreChoix(o){ if(phase!=='jeu'||R)return pct>=100&&debutFete();choix=o;$('choixt').textContent='Quelle couleur pour '+o.nom+' ?';$('choix').hidden=false;document.body.classList.add('choix');$('mot').classList.add('non');
-  nuancier($('choix').querySelector('.nuancier'),DECOR.c[o.s1],col=>{teinteObjet(o.s1,col);paillettes(o.x,o.y-ART[o.s1].h*.4,16)});$('choix').querySelector('.nuancier').scrollLeft=0 }
+  nuancierObjet($('choix').querySelector('.nuancier'),$('choixp'),o.s1,DECOR.c[o.s1],col=>{teinteObjet(o.s1,col);paillettes(o.x,o.y-ART[o.s1].h*.4,16)});$('choix').querySelector('.nuancier').scrollLeft=0 }
 function fermeChoix(){ if(!choix)return;choix=null;$('choix').hidden=true;document.body.classList.remove('choix');cv.focus({preventScroll:true});
   if(aDire){dis(aDire,3500);aDire='';if(pct<100)return}
   if(pct>=100)return setTimeout(debutFete,400);if(!dejaPinceau){dejaPinceau=true;ecris('nunavik-pinceau',true);dis('Touche le pinceau en haut pour peindre et décorer tout le lieu !',5000)} }
@@ -684,12 +696,12 @@ function habille(){ for(const n of ['rachel','rachelN'])retouche(n);const e=TOUS
 function onglet(o){
   A.onglet=o;for(const b of $('atelier').querySelectorAll('.onglets button')){b.classList.toggle('pris',b.dataset.o===o);b.setAttribute('aria-pressed',b.dataset.o===o)}
   $('defaire').disabled=!A.hist.length;const ray=$('rayon'),nu=$('atelier').querySelector('.nuancier'),puce=(L,prise,quand)=>{ray.innerHTML=L.map(([k,t])=>`<button type="button" data-k="${k}" class="${k===prise?'pris':''}" aria-pressed="${k===prise}">${t}</button>`).join('');for(const b of ray.children)b.onclick=()=>{note(660,0,.08,.06);quand(b.dataset.k)};const p=ray.querySelector('.pris');if(p)ray.scrollLeft=p.offsetLeft-ray.offsetLeft-60};
-  const s=A.sel;$('outils').hidden=!s||s.fixe||o==='rachel';ray.hidden=!!s&&o!=='rachel';
+  const s=A.sel;$('outils').hidden=!s||s.fixe||o==='rachel';$('partp').hidden=true;ray.hidden=!!s&&o!=='rachel';
   if(o==='rachel'){A.sel=null;puce([['chapeau','Chapeau'],['haut','T-shirt'],['bas','Short'],['bottes','Bottes'],['robe','Robe de fête']],A.partie,k=>{A.partie=k;onglet('rachel')});
     return nuancier(nu,tenue[A.partie],col=>{memo();if(col)tenue[A.partie]=col;else delete tenue[A.partie];habille();gardeDecor()})}
   if(s){ $('outilt').textContent=s.t;if(s.fixe){ray.hidden=false;ray.innerHTML='<button type="button" class="pris">'+s.t+'</button><button type="button">Revenir</button>';ray.lastChild.onclick=()=>{A.sel=null;onglet(A.onglet)}}
     if(!TEINTE[s.fixe?s.n:s.o.a])return nu.classList.add('vide');
-    return nuancier(nu,s.fixe?DECOR.c[s.n]:s.o.c,col=>{memo();if(s.fixe)teinteObjet(s.n,col);else{s.o.c=col||undefined;cle(s.o);gardeDecor()}const q=s.fixe?s.b:s.o;paillettes(q.x,q.y-60,14)}) }
+    return nuancierObjet(nu,$('partp'),s.fixe?s.n:s.o.a,s.fixe?DECOR.c[s.n]:s.o.c,col=>{memo();if(s.fixe)teinteObjet(s.n,col);else{s.o.c=col||undefined;cle(s.o);gardeDecor()}const q=s.fixe?s.b:s.o;paillettes(q.x,q.y-60,14)}) }
   if(o==='peindre'){puce(Object.entries(lieu.zones),A.zone,k=>{A.zone=k;onglet('peindre')});
     return nuancier(nu,DECOR.p[A.zone],col=>{memo();if(col)DECOR.p[A.zone]=col;else delete DECOR.p[A.zone];repeint(A.cx,A.cy);gardeDecor()})}
   nu.classList.add('vide');const L=Object.keys(CAT).sort((a,b)=>possede(b)-possede(a));
@@ -1080,7 +1092,7 @@ glissant($('gtabs'),1);for(const i of ['filtres','planche','rayon','sacl','gcoul
 const cartePrecedente=()=>lieu&&lieu.id!=='maison'?lieu.id:LIEU[lis('nunavik-dernier','port')]?lis('nunavik-dernier','port'):'port';
 /* un lieu terminé ne se rejoue pas : on passe au suivant */
 const ouJouer=()=>{const id=lieu&&lieu.id!=='maison'?lieu.id:cartePrecedente();return lis(LIEU[id].cle,[]).length>=LIEU[id].objets.length&&prochainLieu()||id};
-const motJouer=()=>{const id=ouJouer();$('jouer').textContent=cartes.size||lis(LIEU[id].cle,[]).length?'Continuer':'Jouer'};
+const motJouer=()=>{const id=ouJouer();$('jouer').textContent='Jouer'};
 function accueil(){ $('modes').hidden=true;$('gpan').hidden=$('atelier').hidden=$('menu').hidden=$('cote').hidden=$('cahier').hidden=$('postale').hidden=$('haut').hidden=$('equipe').hidden=$('fete').hidden=true;document.body.classList.remove('fete','atelier','choix');fermePhoto();$('choix').hidden=true;choix=null;V=null;G=null;phase='titre';t0=.9;$('mot').classList.add('non');$('titre').hidden=false;motJouer();$('jouer').focus() }
 $('etat').onclick=()=>{ if(phase!=='jeu'&&phase!=='fete'||R||trou)return;audio();doigt.on=false;$('menut').textContent=lieu.nom;$('mmaison2').hidden=lieu.id==='maison';$('zero').textContent='Recommencer '+(lieu.id==='maison'?'la maison':'ce lieu');$('menu').hidden=false;$('mreprend').focus() };
 $('mreprend').onclick=()=>{$('menu').hidden=true;cv.focus({preventScroll:true})};
@@ -1356,7 +1368,7 @@ let echS=1;                                                        // finesse de
 const apporte=async id=>{ await fichier(LIEU[id].carte);if(LIEU[id].av)await fichier('gommettes');for(const o of litDecor(id).o){const a=CAT[o.a];if(a&&a.f)await fichier(a.f)} };
 const fichier=async n=>{                                          // les dessins arrivent en arrière-plan
   for(let t=0;!ART[n]&&document.readyState!=='complete'&&t<300;t++)await new Promise(r=>setTimeout(r,100));
-  if(!ART[n])await new Promise((ok,non)=>{const e=document.createElement('script');e.src=n+'.js';e.onload=ok;e.onerror=()=>{e.remove();non()};document.head.append(e)});
+  if(!ART[n])await new Promise((ok,non)=>{const e=document.createElement('script');e.src=n+'.js'+VERS;e.onload=ok;e.onerror=()=>{e.remove();non()};document.head.append(e)});
 };
 const image1=n=>IMG[n]||(IMG[n]=PERSO[n]?dessine('rachelN',echS,PERSO[n]):dessine(n,echS));
 function charge(id){                                               // installe un lieu
@@ -1445,13 +1457,6 @@ setTimeout(async()=>{
 },30);
 }
 </script>
-<script src="maison.js" defer></script>
-<script src="gommettes.js" defer></script>
-<script src="villa.js" defer></script>
-<script src="cannes.js" defer></script>
-<script src="antibes.js" defer></script>
-<script src="cinema.js" defer></script>
-<script src="jardin.js" defer></script>
-<script src="monaco.js" defer></script>
+<script>for(const f of ['maison', 'gommettes', 'villa', 'cannes', 'antibes', 'cinema', 'jardin', 'monaco'])document.write('<script src="'+f+'.js'+VERS+'" defer><\/script>')</script>
 </body>
 </html>
