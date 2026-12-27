@@ -2513,7 +2513,6 @@ async function cahier(){ audio();if((phase==='jeu'||phase==='fete')&&lieu)retour
 function vignettePage(g,q,id){ const d=pageLit(id),m=id[0]==='m'?modele(id.slice(2)):null,f=d&&d.f!=null?d.f:FONDPAGE[id]||'port',vue=m?m.vue:[0,0,800,900],k=q.width/vue[2];
   g.drawImage(m?pale(dessine(LIEU[id.slice(2)].carte,q.height,null,vue)):image2Fond(f,q.width),0,0,q.width,q.height);
   g.save();g.scale(k,k);if(m)g.translate(-vue[0],-vue[1]);
-  if(m)for(const t of m.cibles)if(!d||!d.s.some(s=>s.i===t.i))gommette(g,t,{im:silhouette(dessine(t.n,Math.min(1,k*2)),'#FFFFFF')});
   if(d)for(const s of d.s){alias(s);gommette(g,s,{ech:.6})}g.restore() }
 const pale=im=>{const g=im.getContext('2d');g.fillStyle='rgba(255,248,232,.45)';g.fillRect(0,0,im.width,im.height);return im};
 function finCahier(){ const q=retourA;retourA=null;if(!q||!lieu)return accueil();$('cahier').hidden=true;G=null;phase=q.p;$('haut').hidden=$('equipe').hidden=false;$('fete').hidden=!q.f;document.body.classList.toggle('fete',q.f);doigt.on=false;touches.clear();cam.x=chien.x;cam.y=chien.y;if(lieu.av)sacVu();tableau();pop1(1.3);cv.focus({preventScroll:true}) }
@@ -2608,7 +2607,6 @@ function imageGomme(dt){
   if(G.prise&&!G.prise.ok&&!G.prise.long&&!G.m&&!G.pince&&temps-G.prise.t>.36){G.prise.long=true;choisit(G.prise.s)}
   G.bump*=Math.exp(-dt*13);if(!calme.matches&&G.bump>.01){c.translate(X+w/2,Y+h/2);c.scale(1-G.bump*.012,1-G.bump*.012);c.translate(-X-w/2,-Y-h/2+G.bump*5)}
   c.lineJoin='round';c.fillStyle='#fff';c.strokeStyle='#3B2A3A';c.lineWidth=5/z;c.beginPath();c.roundRect(X-9/z,Y-9/z,w+18/z,h+18/z,20/z);c.stroke();c.fill();c.save();c.beginPath();c.roundRect(X,Y,w,h,13/z);c.clip();if(G.m)c.drawImage(G.im,X,Y,w,h);
-  if(G.m)for(const t of G.m.cibles)if(!G.s.some(s=>s.i===t.i)){const im=G['o'+t.i]||(G['o'+t.i]=silhouette(dessine(t.n,2),'#FFFFFF')),vise=(G.prise||{s:G.sel||{}}).s.n===t.n;c.globalAlpha=vise?.6:.34;gommette(c,vise?{...t,k:t.k*(1+Math.sin(temps*5)*.03)}:t,{im});c.globalAlpha=1}
   /* ce qui ne bouge plus est aplati en une seule image */
   let haut=G.s.find(s=>s.lv!=null)||null,fige=G.s.findIndex(s=>s.an&&s!==haut);if(fige<0)fige=G.s.length;
   if(!G.m||fige>12){const kc=[fige,G.rev,q.toFixed(3),haut?G.s.indexOf(haut):-1].join();if(G.kc!==kc){G.kc=kc;const t=G.couche||(G.couche=document.createElement('canvas')),W1=Math.ceil(w*q),H1=Math.ceil(h*q);if(t.width!==W1||t.height!==H1){t.width=W1;t.height=H1}const g=t.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W1,H1);g.scale(q,q);g.translate(-X,-Y);if(!G.m)g.drawImage(G.im,X,Y,w,h);for(let i=0;i<fige;i++)if(G.s[i]!==haut)gommette(g,G.s[i])}c.drawImage(G.couche,X,Y,w,h)}else fige=0;
