@@ -83,7 +83,7 @@ button.clair{background:var(--papier)}
 #mot.rachel{border-radius:24px 24px 24px 5px}
 @media (max-height:520px){#equipe.plein{width:430px;padding:5px 8px 4px}#equipe.plein canvas{width:50px;height:50px}#equipe.plein .pret canvas{width:58px;height:58px}#equipe{padding:5px 8px 4px;width:340px}#equipe canvas{width:50px;height:50px}#equipe .pret canvas{width:58px;height:58px}#equipe button{font-size:13px;gap:1px}#mot{bottom:calc(124px + env(safe-area-inset-bottom));font-size:16px;padding:8px 16px}.rub #equipe{visibility:hidden}.rub #mot{bottom:auto;top:14px;left:14px;transform:none}#vue h2{font-size:18px!important}#vue #timbre{width:46px!important}}
 .voile{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
-</style>
+#opt #droits{margin:10px 0 0;text-align:center;font-size:12.5px;line-height:1.2;opacity:.72}</style>
 </head>
 <body>
 <canvas id="jeu" tabindex="0" aria-label="Le port vu d’en haut. Garde le doigt appuyé, ou utilise les flèches, pour guider Nunavik. Espace pour agir."></canvas>
@@ -257,7 +257,7 @@ button.clair{background:var(--papier)}
 <div id="pan" class="panneau" role="dialog" aria-label="Appareil photo" hidden><div id="filtres"></div><div id="poses"><button type="button" data-p="nuna"></button><button type="button" data-p="rachel"></button><button type="button" data-p="format"></button></div>
 <label id="zoomc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B2A3A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.500 15.500L21 21"/></svg><input id="zoom" type="range" min="0" max="100" value="30" aria-label="Zoom"></label>
 <div id="declenche"><button id="pferme" class="clair" type="button">Fermer</button><button id="clic" type="button" aria-label="Prendre la photo"></button><button id="selfie" class="clair" type="button">Selfie</button></div></div>
-<div id="opt" class="voile" hidden><button class="croix" type="button" aria-label="Fermer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3B2A3A" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><section role="dialog" aria-modal="true" aria-labelledby="optt"><h2 id="optt">Options</h2><div id="optl"></div><button id="optx" type="button">C’est bon</button></section></div>
+<div id="opt" class="voile" hidden><button class="croix" type="button" aria-label="Fermer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3B2A3A" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><section role="dialog" aria-modal="true" aria-labelledby="optt"><h2 id="optt">Options</h2><div id="optl"></div><button id="optx" type="button">C’est bon</button><p id="droits">© OwlyCigogne</p></section></div>
 <div id="modes" class="voile" role="dialog" aria-modal="true" aria-labelledby="modest" hidden><canvas id="modec" aria-hidden="true"></canvas><h2 id="modest" data-t="Où va-t-on ?">Où va-t-on ?</h2>
 <button id="mavent" type="button"><span><b>L’aventure</b><small>Répare la Riviera avec Nunavik</small><i id="mavance" role="img"></i></span></button>
 <button id="mmaison" type="button"><span><b>La maison</b><small>Accueille tes amis</small></span></button>
